@@ -17,6 +17,7 @@ function Home() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedCategory, setSelectedCategory] = useState('');
+    const [topPeriod, setTopPeriod] = useState('1m');
 
     useEffect(() => {
         getProducts()
@@ -33,6 +34,20 @@ function Home() {
         }
         return products.filter((item) => item.category === selectedCategory);
     }, [products, selectedCategory]);
+
+    const topSellingProducts = useMemo(() => {
+        const factor = topPeriod === '1m' ? 1 : topPeriod === '3m' ? 3 : 11;
+        return [...products]
+            .map((item, idx) => {
+                const baseSold = item.sold ?? Math.max(25, (item.rating ? Math.round(item.rating * 30) : 110) - idx * 7);
+                return {
+                    ...item,
+                    soldCount: Math.round(baseSold * factor),
+                };
+            })
+            .sort((a, b) => b.soldCount - a.soldCount)
+            .slice(0, 5);
+    }, [products, topPeriod]);
 
     return (
         <div className="container py-4">
@@ -131,6 +146,98 @@ function Home() {
                             </div>
                         );
                     })}
+                </div>
+            </section>
+
+            <section className="mb-5 bg-white p-4 rounded-3 shadow-sm">
+                <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                    <h2 className="fw-bold mb-0">Top Sản Phẩm Bán Nhiều Nhất</h2>
+                    <div className="btn-group" role="group" aria-label="Khoảng thời gian bán chạy">
+                        <button
+                            type="button"
+                            className={`btn btn-sm ${topPeriod === '1m' ? 'btn-dark' : 'btn-outline-dark'}`}
+                            onClick={() => setTopPeriod('1m')}
+                        >
+                            1 Tháng
+                        </button>
+                        <button
+                            type="button"
+                            className={`btn btn-sm ${topPeriod === '3m' ? 'btn-dark' : 'btn-outline-dark'}`}
+                            onClick={() => setTopPeriod('3m')}
+                        >
+                            3 Tháng
+                        </button>
+                        <button
+                            type="button"
+                            className={`btn btn-sm ${topPeriod === '1y' ? 'btn-dark' : 'btn-outline-dark'}`}
+                            onClick={() => setTopPeriod('1y')}
+                        >
+                            1 Năm
+                        </button>
+                    </div>
+                </div>
+
+                <div className="table-responsive">
+                    <table className="table table-hover align-middle mb-0">
+                        <thead className="table-light">
+                        <tr>
+                            <th style={{ width: '70px' }}>Hạng</th>
+                            <th>Sản phẩm</th>
+                            <th>Thương hiệu</th>
+                            <th>Giá bán</th>
+                            <th className="text-end">Đã bán</th>
+                            <th className="text-end">Chi tiết</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {loading ? (
+                            <tr>
+                                <td colSpan="6" className="text-center py-4">
+                                    <div className="spinner-border spinner-border-sm text-warning me-2" role="status"></div>
+                                    Đang tải bảng xếp hạng...
+                                </td>
+                            </tr>
+                        ) : topSellingProducts.length > 0 ? (
+                            topSellingProducts.map((item, index) => (
+                                <tr key={item.id}>
+                                    <td>
+                                            <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
+                                                #{index + 1}
+                                            </span>
+                                    </td>
+                                    <td>
+                                        <div className="d-flex align-items-center gap-2">
+                                            <img
+                                                src={item.image || FALLBACK_IMG}
+                                                alt={item.name}
+                                                style={{ width: '42px', height: '42px', objectFit: 'contain' }}
+                                                className="rounded border p-1 bg-white"
+                                                onError={(e) => {
+                                                    e.currentTarget.src = FALLBACK_IMG;
+                                                }}
+                                            />
+                                            <span className="fw-semibold">{item.name}</span>
+                                        </div>
+                                    </td>
+                                    <td>{item.brand || 'Chính hãng'}</td>
+                                    <td className="text-danger fw-bold">{formatPrice(item.price)}</td>
+                                    <td className="text-end fw-bold text-success">{item.soldCount} máy</td>
+                                    <td className="text-end">
+                                        <Link to={`/product/${item.id}`} className="btn btn-sm btn-outline-dark">
+                                            Xem
+                                        </Link>
+                                    </td>
+                                </tr>
+                            ))
+                        ) : (
+                            <tr>
+                                <td colSpan="6" className="text-center text-muted py-4">
+                                    Chưa có dữ liệu sản phẩm.
+                                </td>
+                            </tr>
+                        )}
+                        </tbody>
+                    </table>
                 </div>
             </section>
 
