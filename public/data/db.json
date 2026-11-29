@@ -3,6 +3,7 @@
     {
       "id": 1,
       "name": "Tủ Lạnh Inverter Panasonic 322 Lít",
+      "description": "Tủ lạnh Panasonic 2 cánh, tổng dung tích 322 lít (ngăn mát 237 lít, ngăn đá 85 lít), ngăn đá đặt phía dưới. Máy nén Inverter đi cùng cảm biến Econavi tự điều chỉnh mức làm lạnh theo thói quen sử dụng để tiết kiệm điện. Tủ có hệ thống làm lạnh đa chiều Panorama, ngăn đông mềm Prime Fresh giữ thịt cá ở khoảng -3°C và công nghệ kháng khuẩn Ag Clean bằng tinh thể bạc.",
       "category": "tu-lanh",
       "price": 12500000,
       "originalPrice": 14000000,
@@ -10,13 +11,19 @@
       "brand": "Panasonic",
       "rating": 4.8,
       "specs": {
+        "loai": "Tủ lạnh ngăn đá dưới",
         "dungTich": "322 Lít",
-        "congSuat": "120W"
+        "congSuat": "120W",
+        "congNghe": "Inverter",
+        "thuongHieu": "Panasonic",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 2,
       "name": "Nồi Cơm Điện Cao Tần Cuckoo 1.8 Lít",
+      "description": "Nồi cơm điện áp suất cao tần (IH) Cuckoo dung tích 1.8 lít, nấu được khoảng 8–10 cốc gạo. Nồi kết hợp nấu áp suất với gia nhiệt cao tần, có 9 chế độ như cơm trắng, cháo, cơm cháy, gạo lứt nảy mầm GABA và nấu nhanh. Lòng nồi thép không gỉ dày 3.2 mm phủ chống dính, có giọng nói hướng dẫn, hẹn giờ và chức năng tự làm sạch bằng hơi nước.",
       "category": "noi-com",
       "price": 3800000,
       "originalPrice": 4200000,
@@ -24,13 +31,19 @@
       "brand": "Cuckoo",
       "rating": 4.9,
       "specs": {
+        "loai": "Nồi cơm điện áp suất cao tần (IH)",
         "dungTich": "1.8 Lít",
-        "congSuat": "1150W"
+        "congSuat": "1150W",
+        "congNghe": "Gia nhiệt cao tần",
+        "thuongHieu": "Cuckoo",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 3,
       "name": "Tủ Lạnh Toshiba Inverter 180 Lít",
+      "description": "Tủ lạnh Toshiba 180 lít (ngăn mát 119 lít, ngăn đá 61 lít), ngăn đá đặt phía trên, gọn cho gia đình nhỏ. Công nghệ Inverter giúp tiết kiệm điện, hệ thống làm lạnh dạng vòm đưa hơi lạnh đi khắp tủ. Tủ có bộ lọc Ag+ Bio khử mùi, kháng khuẩn, ngăn rau giữ ẩm Origin Fresh và chế độ làm đá nhanh, làm lạnh nhanh.",
       "category": "tu-lanh",
       "price": 5490000,
       "originalPrice": 6290000,
@@ -38,14 +51,19 @@
       "brand": "Toshiba",
       "rating": 4.5,
       "specs": {
+        "loai": "Tủ lạnh ngăn đá trên",
         "dungTich": "180 Lít",
         "congSuat": "90W",
-        "congNghe": "Inverter"
+        "congNghe": "Inverter",
+        "thuongHieu": "Toshiba",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 4,
       "name": "Máy Giặt Panasonic Inverter 9 Kg",
+      "description": "Máy giặt cửa trước Panasonic khối lượng giặt 9 kg, dùng động cơ 3Di Inverter có cảm biến thông minh. Chương trình StainMaster+ giặt nước nóng giúp loại bỏ chất gây dị ứng và mạt bụi, còn AI Smart Wash tự tối ưu cách giặt và mức tiêu thụ. Tính năng AutoClean tự làm sạch lồng giặt và gioăng cửa sau mỗi lần giặt.",
       "category": "may-giat",
       "price": 7990000,
       "originalPrice": 9490000,
@@ -53,14 +71,19 @@
       "brand": "Panasonic",
       "rating": 4.7,
       "specs": {
+        "loai": "Máy giặt cửa trước",
         "dungTich": "9 Kg",
         "congSuat": "500W",
-        "congNghe": "Inverter"
+        "congNghe": "Inverter",
+        "thuongHieu": "Panasonic",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 5,
       "name": "Máy Giặt Toshiba 8 Kg",
+      "description": "Máy giặt cửa trên Toshiba khối lượng giặt 8 kg, công suất giặt 400W, tốc độ vắt 700 vòng/phút. Công nghệ Fuzzy Logic tự điều chỉnh mực nước theo lượng đồ, lồng giặt bằng thép không gỉ, nắp kính cường lực đóng êm. Máy có nhiều chương trình như giặt nhanh, chăn mền, đồ jean, vệ sinh lồng giặt, kèm khóa trẻ em và hẹn giờ kết thúc.",
       "category": "may-giat",
       "price": 5290000,
       "originalPrice": 5990000,
@@ -68,13 +91,18 @@
       "brand": "Toshiba",
       "rating": 4.4,
       "specs": {
+        "loai": "Máy giặt cửa trên",
         "dungTich": "8 Kg",
-        "congSuat": "400W"
+        "congSuat": "400W",
+        "thuongHieu": "Toshiba",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 6,
       "name": "Nồi Cơm Điện Toshiba 1.8 Lít",
+      "description": "Nồi cơm điện nắp gài Toshiba dung tích 1.8 lít, công suất 700W. Công nghệ gia nhiệt 3D tỏa nhiệt từ nhiều phía, lòng nồi chống dính dày 1.7 mm. Nồi tự chuyển sang giữ ấm khi cơm chín, có chế độ nấu cơm và hấp, đi kèm cốc đong, muỗng xới và xửng hấp.",
       "category": "noi-com",
       "price": 1290000,
       "originalPrice": 1590000,
@@ -82,13 +110,19 @@
       "brand": "Toshiba",
       "rating": 4.6,
       "specs": {
+        "loai": "Nồi cơm điện nắp gài",
         "dungTich": "1.8 Lít",
-        "congSuat": "700W"
+        "congSuat": "700W",
+        "dieuKhien": "Nút gạt cơ",
+        "thuongHieu": "Toshiba",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 7,
       "name": "Nồi Cơm Điện Tử Panasonic 1 Lít",
+      "description": "Nồi cơm điện tử Panasonic dung tích 1 lít, nhỏ gọn cho gia đình ít người. Lòng nồi 6 lớp dày giúp giữ nhiệt tốt và làm nóng đều, nồi tự điều chỉnh nhiệt độ trong quá trình nấu để cơm chín đều.",
       "category": "noi-com",
       "price": 1890000,
       "originalPrice": 2190000,
@@ -96,13 +130,19 @@
       "brand": "Panasonic",
       "rating": 4.5,
       "specs": {
+        "loai": "Nồi cơm điện tử",
         "dungTich": "1 Lít",
-        "congSuat": "610W"
+        "congSuat": "610W",
+        "dieuKhien": "Bảng điều khiển điện tử, hẹn giờ",
+        "thuongHieu": "Panasonic",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 8,
       "name": "Nồi Chiên Không Dầu Philips 4.1 Lít",
+      "description": "Nồi chiên không dầu Philips dung tích 4.1 lít, công suất 1400W, đủ cho khoảng 4 người ăn. Công nghệ Rapid Air làm chín thực phẩm bằng luồng khí nóng, có thể chiên, nướng, sấy, rã đông và hâm nóng. Màn hình cảm ứng có 7 chương trình nấu sẵn, giữ ấm tới 30 phút, tự tắt khi xong và các bộ phận rửa được bằng máy rửa chén.",
       "category": "noi-chien",
       "price": 2490000,
       "originalPrice": 2990000,
@@ -110,13 +150,19 @@
       "brand": "Philips",
       "rating": 4.8,
       "specs": {
+        "loai": "Nồi chiên không dầu điện tử",
         "dungTich": "4.1 Lít",
-        "congSuat": "1400W"
+        "congSuat": "1400W",
+        "dieuKhien": "Cảm ứng, hẹn giờ",
+        "thuongHieu": "Philips",
+        "nuocThuongHieu": "Hà Lan",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 9,
       "name": "Nồi Chiên Không Dầu Cuckoo 5.5 Lít",
+      "description": "Nồi chiên không dầu Cuckoo công suất 1750W, giỏ chiên 4.8 lít (khay hứng 5.5 lít), vỏ thép không gỉ. Bảng điều khiển cảm ứng có màn hình LED, chỉnh nhiệt từ 65 đến 200°C, hẹn giờ tối đa 60 phút và 7 chương trình nấu sẵn như khoai tây chiên, thịt, gà, cá, bánh. Nồi tự ngắt khi quá nhiệt hoặc khi rút giỏ chiên ra.",
       "category": "noi-chien",
       "price": 1790000,
       "originalPrice": 2190000,
@@ -124,13 +170,18 @@
       "brand": "Cuckoo",
       "rating": 4.3,
       "specs": {
+        "loai": "Nồi chiên không dầu",
         "dungTich": "5.5 Lít",
-        "congSuat": "1700W"
+        "congSuat": "1700W",
+        "thuongHieu": "Cuckoo",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 10,
       "name": "Điều Hòa Panasonic Inverter 1 HP",
+      "description": "Điều hòa Panasonic Inverter 1 HP (khoảng 9.000 BTU), phù hợp phòng dưới 15 m², dùng gas R32 và đạt nhãn năng lượng 5 sao. Máy có chế độ ECO A.I. tiết kiệm điện, chế độ làm lạnh nhanh Powerful và công nghệ lọc không khí Nanoe-G. Có thể điều khiển qua Wi-Fi bằng ứng dụng trên điện thoại.",
       "category": "dieu-hoa",
       "price": 10490000,
       "originalPrice": 11990000,
@@ -138,13 +189,18 @@
       "brand": "Panasonic",
       "rating": 4.7,
       "specs": {
+        "loai": "Điều hòa 1 chiều",
         "congSuat": "1 HP (9.000 BTU)",
-        "congNghe": "Inverter"
+        "congNghe": "Inverter",
+        "thuongHieu": "Panasonic",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 11,
       "name": "Điều Hòa Toshiba Inverter 1.5 HP",
+      "description": "Điều hòa Toshiba Inverter 1.5 HP (khoảng 12.000 BTU), phù hợp phòng 15–20 m², dùng gas R32, đạt nhãn năng lượng 5 sao. Máy có chế độ làm lạnh nhanh Hi Power, chế độ ngủ Comfort Sleep và chạy êm Quiet. Bộ lọc IAQ kháng khuẩn, lớp phủ Magic Coil chống bám bẩn, quạt tự chạy thêm khoảng 20 phút sau khi tắt để làm khô dàn lạnh.",
       "category": "dieu-hoa",
       "price": 12990000,
       "originalPrice": 14490000,
@@ -152,13 +208,18 @@
       "brand": "Toshiba",
       "rating": 4.6,
       "specs": {
+        "loai": "Điều hòa 1 chiều",
         "congSuat": "1.5 HP (12.000 BTU)",
-        "congNghe": "Inverter"
+        "congNghe": "Inverter",
+        "thuongHieu": "Toshiba",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     },
     {
       "id": 12,
       "name": "Quạt Đứng Panasonic F-409K",
+      "description": "Quạt đứng Panasonic F-409K có điều khiển từ xa, 3 mức gió và chế độ gió nhịp nhàng cho cảm giác gió êm, dịu. Chiều cao quạt điều chỉnh được trong khoảng 128–143 cm, cánh quạt bằng nhựa trong, công tắc bật tắt điện tử.",
       "category": "quat",
       "price": 1590000,
       "originalPrice": 1790000,
@@ -166,7 +227,12 @@
       "brand": "Panasonic",
       "rating": 4.4,
       "specs": {
-        "congSuat": "45W"
+        "loai": "Quạt đứng",
+        "congSuat": "45W",
+        "dieuKhien": "Điều khiển từ xa, hẹn giờ tắt",
+        "thuongHieu": "Panasonic",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
       }
     }
   ]

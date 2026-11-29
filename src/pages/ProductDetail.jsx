@@ -20,6 +20,7 @@ function ProductDetail() {
   const [qtyState, setQtyState] = useState({ id, qty: 1 });
   const quantity = qtyState.id === id ? qtyState.qty : 1;
   const [message, setMessage] = useState('');
+  const [activeTab, setActiveTab] = useState('mo-ta');
   // Tìm sản phẩm liên quan
   const [allProducts, setAllProducts] = useState([]);
 
@@ -106,112 +107,204 @@ function ProductDetail() {
     navigate('/cart');
   };
 
+  const categoryLabel = CATEGORY_LABELS[product.category] || product.category;
+
+  const COMMITMENTS = [
+    'Hàng chính hãng, mới 100%',
+    'Bảo hành 12 tháng tại hãng',
+    'Giao hàng tận nơi, kiểm tra trước khi nhận',
+    'Đổi trả trong 7 ngày nếu có lỗi từ nhà sản xuất',
+  ];
+
   return (
     <div className="container py-4 text-start">
-      {/* Breadcrumb */}
-      <nav aria-label="breadcrumb">
-        <ol className="breadcrumb">
+      {/* Breadcrumb*/}
+      <nav aria-label="breadcrumb" style={{ '--bs-breadcrumb-divider': "'›'" }}>
+        <ol className="breadcrumb small mb-2">
           <li className="breadcrumb-item">
-            <Link to="/">Trang chủ</Link>
+            <Link to="/" className="text-decoration-none">Trang chủ</Link>
           </li>
           <li className="breadcrumb-item">
-            <Link to="/products">Sản phẩm</Link>
+            <Link to="/products" className="text-decoration-none">Sản phẩm</Link>
           </li>
-          <li className="breadcrumb-item active">{product.name}</li>
+          <li className="breadcrumb-item active text-truncate" aria-current="page">
+            {product.name}
+          </li>
         </ol>
       </nav>
 
-      <div className="row g-4">
-        <div className="col-md-5">
-          <div className="card shadow-sm p-3">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="img-fluid"
-              style={{ maxHeight: 400, objectFit: 'contain' }}
-            />
-          </div>
-        </div>
+      {/* Tên sản phẩm, đánh giá, thương hiệu */}
+      <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <h1 className="h4 fw-bold mb-0 me-2">{product.name}</h1>
+        <span className="text-warning small">★ {product.rating ?? '—'}</span>
+        <span className="text-muted small">|</span>
+        <span className="small">
+          Thương hiệu: <strong>{product.brand}</strong>
+        </span>
+        <span className="badge text-bg-light border">{categoryLabel}</span>
+      </div>
 
-        <div className="col-md-7">
-          <span className="badge bg-secondary mb-2">
-            {CATEGORY_LABELS[product.category] || product.category}
-          </span>
-          <h2>{product.name}</h2>
-          <p className="mb-1">
-            Thương hiệu: <strong>{product.brand}</strong>
-          </p>
-          <p className="text-warning">★ {product.rating ?? '—'} / 5</p>
-
-          <div className="bg-light rounded p-3 mb-3">
-            <span className="fs-3 fw-bold text-danger me-3">
-              {formatPrice(product.price)}
-            </span>
-            {discount > 0 && (
-              <>
-                <span className="text-muted text-decoration-line-through me-2">
-                  {formatPrice(product.originalPrice)}
+      <div className="row g-3">
+        <div className="col-lg-8 d-flex flex-column gap-3">
+          {/* Ảnh sản phẩm */}
+          <div className="card shadow-sm">
+            <div
+              className="card-body d-flex justify-content-center align-items-center position-relative"
+              style={{ minHeight: 380 }}
+            >
+              {discount > 0 && (
+                <span className="badge bg-danger position-absolute top-0 start-0 m-3">
+                  -{discount}%
                 </span>
-                <span className="badge bg-danger">-{discount}%</span>
-              </>
-            )}
-          </div>
-
-          {/* Chọn số lượng */}
-          <div className="d-flex align-items-center mb-3">
-            <span className="me-3">Số lượng:</span>
-            <div className="input-group" style={{ width: 140 }}>
-              <button
-                className="btn btn-outline-secondary"
-                onClick={() => changeQty(-1)}
-              >
-                −
-              </button>
-              <input
-                type="text"
-                className="form-control text-center"
-                value={quantity}
-                readOnly
+              )}
+              <img
+                src={product.image}
+                alt={product.name}
+                className="img-fluid"
+                style={{ maxHeight: 360, objectFit: 'contain' }}
               />
-              <button
-                className="btn btn-outline-secondary"
-                onClick={() => changeQty(1)}
-              >
-                +
-              </button>
             </div>
           </div>
 
-          <div className="d-flex gap-2 mb-3">
-            <button className="btn btn-outline-primary" onClick={handleAddToCart}>
-              Thêm vào giỏ
-            </button>
-            <button className="btn btn-danger px-4" onClick={handleBuyNow}>
-              Mua ngay
-            </button>
-          </div>
-          {message && <div className="alert alert-success py-2">{message}</div>}
-        </div>
-      </div>
-
-      {/* Thông số kỹ thuật */}
-      <div className="card shadow-sm mt-4">
-        <div className="card-header fw-bold">Thông số kỹ thuật</div>
-        <div className="card-body p-0">
-          {specs.length === 0 ? (
-            <p className="p-3 mb-0">Chưa có thông số.</p>
-          ) : (
-            <table className="table table-striped mb-0">
-              <tbody>
-                {specs.map(([key, value]) => (
-                  <tr key={key}>
-                    <th style={{ width: '35%' }}>{SPEC_LABELS[key] || key}</th>
-                    <td>{value}</td>
-                  </tr>
+          {/* Cam kết */}
+          <div className="card shadow-sm">
+            <div className="card-body">
+              <h2 className="h6 fw-bold mb-3">GiaDungPro cam kết</h2>
+              <div className="row row-cols-1 row-cols-sm-2 g-2">
+                {COMMITMENTS.map((text) => (
+                  <div className="col d-flex gap-2 small" key={text}>
+                    <span className="text-primary fw-bold">✓</span>
+                    <span>{text}</span>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          )}
+              </div>
+            </div>
+          </div>
+
+          {/* Tab Mô tả / Thông số kỹ thuật */}
+          <div className="card shadow-sm">
+            <div className="card-header bg-white">
+              <ul className="nav nav-tabs card-header-tabs">
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className={`nav-link ${activeTab === 'mo-ta' ? 'active fw-bold' : ''}`}
+                    onClick={() => setActiveTab('mo-ta')}
+                  >
+                    Mô tả sản phẩm
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className={`nav-link ${activeTab === 'thong-so' ? 'active fw-bold' : ''}`}
+                    onClick={() => setActiveTab('thong-so')}
+                  >
+                    Thông số kỹ thuật
+                  </button>
+                </li>
+              </ul>
+            </div>
+            {activeTab === 'mo-ta' ? (
+              <div className="card-body">
+                {product.description ? (
+                  <p className="mb-0" style={{ lineHeight: 1.7 }}>
+                    {product.description}
+                  </p>
+                ) : (
+                  <p className="text-muted mb-0">Chưa có mô tả cho sản phẩm này.</p>
+                )}
+              </div>
+            ) : (
+              <div className="card-body p-0">
+                {specs.length === 0 ? (
+                  <p className="p-3 mb-0">Chưa có thông số.</p>
+                ) : (
+                  <table className="table table-striped mb-0">
+                    <tbody>
+                      {specs.map(([key, value]) => (
+                        <tr key={key}>
+                          <th className="ps-3 fw-normal text-muted" style={{ width: '40%' }}>
+                            {SPEC_LABELS[key] || key}
+                          </th>
+                          <td>{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="col-lg-4">
+          <div className="card shadow-sm">
+            <div className="card-body">
+              {/* Khung giá */}
+              <div
+                className="rounded p-3 mb-3"
+                style={{ background: '#fff1f1', border: '1px solid #ffd0d0' }}
+              >
+                <div className="fs-3 fw-bold text-danger lh-1 mb-1">
+                  {formatPrice(product.price)}
+                </div>
+                {discount > 0 && (
+                  <div className="small">
+                    <span className="text-muted text-decoration-line-through me-2">
+                      {formatPrice(product.originalPrice)}
+                    </span>
+                    <span className="text-danger fw-semibold">-{discount}%</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Ưu đãi */}
+              <div className="border rounded p-3 mb-3 small">
+                <div className="fw-bold mb-2">Ưu đãi khi mua</div>
+                <ul className="mb-0 ps-3">
+                  <li>Miễn phí giao hàng nội thành</li>
+                  <li>Hỗ trợ lắp đặt tại nhà (nếu sản phẩm cần lắp đặt)</li>
+                  <li>Thanh toán khi nhận hàng (COD) hoặc chuyển khoản</li>
+                </ul>
+              </div>
+
+              {/* Chọn số lượng */}
+              <div className="d-flex align-items-center mb-3">
+                <span className="me-3">Số lượng:</span>
+                <div className="input-group" style={{ width: 140 }}>
+                  <button
+                    className="btn btn-outline-secondary"
+                    onClick={() => changeQty(-1)}
+                  >
+                    −
+                  </button>
+                  <input
+                    type="text"
+                    className="form-control text-center"
+                    value={quantity}
+                    readOnly
+                  />
+                  <button
+                    className="btn btn-outline-secondary"
+                    onClick={() => changeQty(1)}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div className="d-grid gap-2">
+                <button className="btn btn-danger btn-lg fw-bold" onClick={handleBuyNow}>
+                  Mua ngay
+                </button>
+                <button className="btn btn-outline-primary" onClick={handleAddToCart}>
+                  Thêm vào giỏ hàng
+                </button>
+              </div>
+              {message && <div className="alert alert-success py-2 mt-3 mb-0">{message}</div>}
+            </div>
+          </div>
         </div>
       </div>
 
