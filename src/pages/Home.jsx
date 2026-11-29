@@ -129,23 +129,17 @@ function Home() {
                 </div>
 
                 <div className="row row-cols-2 row-cols-md-4 row-cols-lg-8 g-2 text-center">
-                    {CATEGORIES.map((cat) => {
-                        const isActive = selectedCategory === cat.code;
-                        return (
-                            <div className="col" key={cat.code}>
-                                <button
-                                    type="button"
-                                    onClick={() => setSelectedCategory(isActive ? '' : cat.code)}
-                                    className={`w-100 h-100 p-3 rounded-3 border ${
-                                        isActive ? 'bg-warning border-warning fw-bold shadow-sm' : 'bg-white'
-                                    }`}
-                                >
-                                    <div className="fs-3 mb-1">{cat.icon}</div>
-                                    <div className="small lh-sm">{cat.name}</div>
-                                </button>
-                            </div>
-                        );
-                    })}
+                    {CATEGORIES.map((cat) => (
+                        <div className="col" key={cat.code}>
+                            <Link
+                                to={`/products?category=${cat.code}`}
+                                className="d-block text-decoration-none w-100 h-100 p-3 rounded-3 border bg-white text-dark shadow-sm"
+                            >
+                                <div className="fs-3 mb-1">{cat.icon}</div>
+                                <div className="small lh-sm">{cat.name}</div>
+                            </Link>
+                        </div>
+                    ))}
                 </div>
             </section>
 

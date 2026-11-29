@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   getProducts,
   formatPrice,
@@ -20,26 +20,34 @@ function ProductList() {
   // Mức giá đang lọc: null = tất cả, { presets: [...] } hoặc { min, max }
   const [priceRange, setPriceRange] = useState(null);
   const [selectedBrands, setSelectedBrands] = useState([]);
-  const [category, setCategory] = useState('all');
+  // const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState('default');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [category, setCategory] = useState(() => searchParams.get('category') || 'all');
+
+  useEffect(() => {
+    setCategory(searchParams.get('category') || 'all');
+    setPage(1);
+  }, [searchParams]);
+
   useEffect(() => {
     getProducts()
-      .then(setProducts)
-      .catch(() => setError('Không tải được danh sách sản phẩm.'))
-      .finally(() => setLoading(false));
+        .then(setProducts)
+        .catch(() => setError('Không tải được danh sách sản phẩm.'))
+        .finally(() => setLoading(false));
   }, []);
 
   // Danh sách thương hiệu
   const brands = useMemo(
-    () => [...new Set(products.map((p) => p.brand))].sort(),
-    [products]
+      () => [...new Set(products.map((p) => p.brand))].sort(),
+      [products]
   );
   const categories = useMemo(
-    () => [...new Set(products.map((p) => p.category))],
-    [products]
+      () => [...new Set(products.map((p) => p.category))],
+      [products]
   );
 
   const priceMax = useMemo(() => {
@@ -56,7 +64,7 @@ function ProductList() {
   const toggleBrand = (brand) => {
     setPage(1);
     setSelectedBrands((prev) =>
-      prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
+        prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
     );
   };
 
@@ -67,6 +75,8 @@ function ProductList() {
     setSortBy('default');
     setKeyword('');
     setPage(1);
+    searchParams.delete('category');
+    setSearchParams(searchParams);
   };
 
   // Lọc + sắp xếp
@@ -76,7 +86,7 @@ function ProductList() {
     const result = products.filter((p) => {
       const inPrice = matchPrice(p.price, priceRange);
       const inBrand =
-        selectedBrands.length === 0 || selectedBrands.includes(p.brand);
+          selectedBrands.length === 0 || selectedBrands.includes(p.brand);
       const inCategory = category === 'all' || p.category === category;
       const inKeyword = !kw || p.name.toLowerCase().includes(kw);
       return inPrice && inBrand && inCategory && inKeyword;
@@ -98,9 +108,20 @@ function ProductList() {
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageProducts = filteredProducts.slice(
-    (currentPage - 1) * PAGE_SIZE,
-    currentPage * PAGE_SIZE
+      (currentPage - 1) * PAGE_SIZE,
+      currentPage * PAGE_SIZE
   );
+
+  const handleCategoryChange = (value) => {
+    setCategory(value);
+    setPage(1);
+    if (value === 'all') {
+      searchParams.delete('category');
+      setSearchParams(searchParams);
+    } else {
+      setSearchParams({ category: value });
+    }
+  };
 
   const goToPage = (n) => {
     setPage(n);
@@ -109,211 +130,211 @@ function ProductList() {
 
   if (loading) {
     return (
-      <div className="container text-center py-5">
-        <div className="spinner-border text-primary" role="status" />
-        <p className="mt-2">Đang tải sản phẩm...</p>
-      </div>
+        <div className="container text-center py-5">
+          <div className="spinner-border text-primary" role="status" />
+          <p className="mt-2">Đang tải sản phẩm...</p>
+        </div>
     );
   }
 
   if (error) {
     return (
-      <div className="container py-4">
-        <div className="alert alert-danger">{error}</div>
-      </div>
+        <div className="container py-4">
+          <div className="alert alert-danger">{error}</div>
+        </div>
     );
   }
 
   return (
-    <div className="container py-4">
-    <div className="row text-start">
-      {/* ===== Cột bộ lọc ===== */}
-      <aside className="col-lg-3 mb-4">
-        <div className="card shadow-sm">
-          <div className="card-body">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="mb-0">Bộ lọc</h5>
-              <button
-                className="btn btn-link btn-sm p-0"
-                onClick={resetFilters}
-              >
-                Xóa lọc
-              </button>
-            </div>
+      <div className="container py-4">
+        <div className="row text-start">
+          {/* ===== Cột bộ lọc ===== */}
+          <aside className="col-lg-3 mb-4">
+            <div className="card shadow-sm">
+              <div className="card-body">
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <h5 className="mb-0">Bộ lọc</h5>
+                  <button
+                      className="btn btn-link btn-sm p-0"
+                      onClick={resetFilters}
+                  >
+                    Xóa lọc
+                  </button>
+                </div>
 
-            <input
-              type="text"
-              className="form-control mb-3"
-              placeholder="Tìm theo tên..."
-              value={keyword}
-              onChange={(e) => changeFilter(setKeyword)(e.target.value)}
-            />
-
-            <h6 className="fw-bold">Danh mục</h6>
-            <select
-              className="form-select mb-3"
-              value={category}
-              onChange={(e) => changeFilter(setCategory)(e.target.value)}
-            >
-              <option value="all">Tất cả danh mục</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORY_LABELS[c] || c}
-                </option>
-              ))}
-            </select>
-
-            <PriceRangeFilter
-              max={priceMax}
-              value={priceRange}
-              onChange={changeFilter(setPriceRange)}
-            />
-
-            <h6 className="fw-bold mt-3">Thương hiệu</h6>
-            {brands.map((brand) => (
-              <div className="form-check" key={brand}>
                 <input
-                  className="form-check-input"
-                  type="checkbox"
-                  id={`brand-${brand}`}
-                  checked={selectedBrands.includes(brand)}
-                  onChange={() => toggleBrand(brand)}
+                    type="text"
+                    className="form-control mb-3"
+                    placeholder="Tìm theo tên..."
+                    value={keyword}
+                    onChange={(e) => changeFilter(setKeyword)(e.target.value)}
                 />
-                <label className="form-check-label" htmlFor={`brand-${brand}`}>
-                  {brand}
-                </label>
-              </div>
-            ))}
-          </div>
-        </div>
-      </aside>
 
-      {/* ===== Danh sách sản phẩm ===== */}
-      <section className="col-lg-9">
-        <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h6 className="fw-bold">Danh mục</h6>
+                <select
+                    className="form-select mb-3"
+                    value={category}
+                    onChange={(e) => handleCategoryChange(e.target.value)}
+                >
+                  <option value="all">Tất cả danh mục</option>
+                  {categories.map((c) => (
+                      <option key={c} value={c}>
+                        {CATEGORY_LABELS[c] || c}
+                      </option>
+                  ))}
+                </select>
+
+                <PriceRangeFilter
+                    max={priceMax}
+                    value={priceRange}
+                    onChange={changeFilter(setPriceRange)}
+                />
+
+                <h6 className="fw-bold mt-3">Thương hiệu</h6>
+                {brands.map((brand) => (
+                    <div className="form-check" key={brand}>
+                      <input
+                          className="form-check-input"
+                          type="checkbox"
+                          id={`brand-${brand}`}
+                          checked={selectedBrands.includes(brand)}
+                          onChange={() => toggleBrand(brand)}
+                      />
+                      <label className="form-check-label" htmlFor={`brand-${brand}`}>
+                        {brand}
+                      </label>
+                    </div>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          {/* ===== Danh sách sản phẩm ===== */}
+          <section className="col-lg-9">
+            <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
           <span className="text-muted">
             Tìm thấy <strong>{filteredProducts.length}</strong> sản phẩm
           </span>
-          <div className="d-flex align-items-center gap-2">
-            <label htmlFor="sortBy" className="text-nowrap mb-0">
-              Sắp xếp:
-            </label>
-            <select
-              id="sortBy"
-              className="form-select form-select-sm"
-              value={sortBy}
-              onChange={(e) => changeFilter(setSortBy)(e.target.value)}
-            >
-              <option value="default">Mặc định</option>
-              <option value="price-asc">Giá tăng dần</option>
-              <option value="price-desc">Giá giảm dần</option>
-              <option value="rating">Đánh giá cao</option>
-            </select>
-          </div>
-        </div>
+              <div className="d-flex align-items-center gap-2">
+                <label htmlFor="sortBy" className="text-nowrap mb-0">
+                  Sắp xếp:
+                </label>
+                <select
+                    id="sortBy"
+                    className="form-select form-select-sm"
+                    value={sortBy}
+                    onChange={(e) => changeFilter(setSortBy)(e.target.value)}
+                >
+                  <option value="default">Mặc định</option>
+                  <option value="price-asc">Giá tăng dần</option>
+                  <option value="price-desc">Giá giảm dần</option>
+                  <option value="rating">Đánh giá cao</option>
+                </select>
+              </div>
+            </div>
 
-        {filteredProducts.length === 0 ? (
-          <div className="alert alert-warning">
-            Không có sản phẩm nào phù hợp với bộ lọc.
-          </div>
-        ) : (
-          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-            {pageProducts.map((p) => {
-              const discount =
-                p.originalPrice > p.price
-                  ? Math.round((1 - p.price / p.originalPrice) * 100)
-                  : 0;
-              return (
-                <div className="col" key={p.id}>
-                  <div className="card h-100 shadow-sm position-relative">
-                    {discount > 0 && (
-                      <span className="badge bg-danger position-absolute top-0 start-0 m-2">
+            {filteredProducts.length === 0 ? (
+                <div className="alert alert-warning">
+                  Không có sản phẩm nào phù hợp với bộ lọc.
+                </div>
+            ) : (
+                <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                  {pageProducts.map((p) => {
+                    const discount =
+                        p.originalPrice > p.price
+                            ? Math.round((1 - p.price / p.originalPrice) * 100)
+                            : 0;
+                    return (
+                        <div className="col" key={p.id}>
+                          <div className="card h-100 shadow-sm position-relative">
+                            {discount > 0 && (
+                                <span className="badge bg-danger position-absolute top-0 start-0 m-2">
                         -{discount}%
                       </span>
-                    )}
-                    <Link to={`/product/${p.id}`}>
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        className="card-img-top p-3"
-                        style={{ height: 200, objectFit: 'contain' }}
-                      />
-                    </Link>
-                    <div className="card-body d-flex flex-column">
-                      <small className="text-muted">{p.brand}</small>
-                      <Link
-                        to={`/product/${p.id}`}
-                        className="text-decoration-none text-dark"
-                      >
-                        <h6 className="card-title">{p.name}</h6>
-                      </Link>
-                      <div className="mt-auto">
-                        <div className="text-danger fw-bold">
-                          {formatPrice(p.price)}
+                            )}
+                            <Link to={`/product/${p.id}`}>
+                              <img
+                                  src={p.image}
+                                  alt={p.name}
+                                  className="card-img-top p-3"
+                                  style={{ height: 200, objectFit: 'contain' }}
+                              />
+                            </Link>
+                            <div className="card-body d-flex flex-column">
+                              <small className="text-muted">{p.brand}</small>
+                              <Link
+                                  to={`/product/${p.id}`}
+                                  className="text-decoration-none text-dark"
+                              >
+                                <h6 className="card-title">{p.name}</h6>
+                              </Link>
+                              <div className="mt-auto">
+                                <div className="text-danger fw-bold">
+                                  {formatPrice(p.price)}
+                                </div>
+                                {discount > 0 && (
+                                    <small className="text-muted text-decoration-line-through">
+                                      {formatPrice(p.originalPrice)}
+                                    </small>
+                                )}
+                                <div className="small text-warning">
+                                  ★ {p.rating ?? '—'}
+                                </div>
+                                <Link
+                                    to={`/product/${p.id}`}
+                                    className="btn btn-outline-primary btn-sm w-100 mt-2"
+                                >
+                                  Xem chi tiết
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        {discount > 0 && (
-                          <small className="text-muted text-decoration-line-through">
-                            {formatPrice(p.originalPrice)}
-                          </small>
-                        )}
-                        <div className="small text-warning">
-                          ★ {p.rating ?? '—'}
-                        </div>
-                        <Link
-                          to={`/product/${p.id}`}
-                          className="btn btn-outline-primary btn-sm w-100 mt-2"
-                        >
-                          Xem chi tiết
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
-          </div>
-        )}
+            )}
 
-        {/* ===== Phân trang ===== */}
-        {totalPages > 1 && (
-          <nav className="mt-4" aria-label="Phân trang sản phẩm">
-            <ul className="pagination justify-content-center">
-              <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                <button
-                  className="page-link"
-                  onClick={() => goToPage(currentPage - 1)}
-                  aria-label="Trang trước"
-                >
-                  &laquo;
-                </button>
-              </li>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                <li
-                  key={n}
-                  className={`page-item ${n === currentPage ? 'active' : ''}`}
-                >
-                  <button className="page-link" onClick={() => goToPage(n)}>
-                    {n}
-                  </button>
-                </li>
-              ))}
-              <li
-                className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}
-              >
-                <button
-                  className="page-link"
-                  onClick={() => goToPage(currentPage + 1)}
-                  aria-label="Trang sau"
-                >
-                  &raquo;
-                </button>
-              </li>
-            </ul>
-          </nav>
-        )}
-      </section>
-    </div>
-    </div>
+            {/* ===== Phân trang ===== */}
+            {totalPages > 1 && (
+                <nav className="mt-4" aria-label="Phân trang sản phẩm">
+                  <ul className="pagination justify-content-center">
+                    <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                      <button
+                          className="page-link"
+                          onClick={() => goToPage(currentPage - 1)}
+                          aria-label="Trang trước"
+                      >
+                        &laquo;
+                      </button>
+                    </li>
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                        <li
+                            key={n}
+                            className={`page-item ${n === currentPage ? 'active' : ''}`}
+                        >
+                          <button className="page-link" onClick={() => goToPage(n)}>
+                            {n}
+                          </button>
+                        </li>
+                    ))}
+                    <li
+                        className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}
+                    >
+                      <button
+                          className="page-link"
+                          onClick={() => goToPage(currentPage + 1)}
+                          aria-label="Trang sau"
+                      >
+                        &raquo;
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+            )}
+          </section>
+        </div>
+      </div>
   );
 }
 
