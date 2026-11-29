@@ -39,6 +39,7 @@ export const FALLBACK_IMG =
 
 // Tên hiển thị cho các thông số kỹ thuật
 export const SPEC_LABELS = {
+  loai: 'Loại sản phẩm',
   dungTich: 'Dung tích',
   congSuat: 'Công suất',
   kichThuoc: 'Kích thước',
@@ -46,6 +47,9 @@ export const SPEC_LABELS = {
   congNghe: 'Công nghệ',
   baoHanh: 'Bảo hành',
   xuatXu: 'Xuất xứ',
+  dieuKhien: 'Điều khiển',
+  thuongHieu: 'Thương hiệu',
+  nuocThuongHieu: 'Thương hiệu của',
 };
 
 export const CATEGORY_LABELS = {
