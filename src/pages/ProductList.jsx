@@ -20,18 +20,14 @@ function ProductList() {
   // Mức giá đang lọc: null = tất cả, { presets: [...] } hoặc { min, max }
   const [priceRange, setPriceRange] = useState(null);
   const [selectedBrands, setSelectedBrands] = useState([]);
-  // const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState('default');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const [category, setCategory] = useState(() => searchParams.get('category') || 'all');
-
-  useEffect(() => {
-    setCategory(searchParams.get('category') || 'all');
-    setPage(1);
-  }, [searchParams]);
+  const urlCategory = searchParams.get('category');
+  const [manualCategory, setManualCategory] = useState(null);
+  const category = urlCategory || manualCategory || 'all';
 
   useEffect(() => {
     getProducts()
@@ -71,12 +67,14 @@ function ProductList() {
   const resetFilters = () => {
     setPriceRange(null);
     setSelectedBrands([]);
-    setCategory('all');
+    setManualCategory(null);
     setSortBy('default');
     setKeyword('');
     setPage(1);
-    searchParams.delete('category');
-    setSearchParams(searchParams);
+    if (urlCategory) {
+      searchParams.delete('category');
+      setSearchParams(searchParams);
+    }
   };
 
   // Lọc + sắp xếp
@@ -113,11 +111,13 @@ function ProductList() {
   );
 
   const handleCategoryChange = (value) => {
-    setCategory(value);
+    setManualCategory(value === 'all' ? null : value);
     setPage(1);
     if (value === 'all') {
-      searchParams.delete('category');
-      setSearchParams(searchParams);
+      if (urlCategory) {
+        searchParams.delete('category');
+        setSearchParams(searchParams);
+      }
     } else {
       setSearchParams({ category: value });
     }
