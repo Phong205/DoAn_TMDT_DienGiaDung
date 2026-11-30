@@ -127,6 +127,14 @@ function ProductDetail() {
           <li className="breadcrumb-item">
             <Link to="/products" className="text-decoration-none">Sản phẩm</Link>
           </li>
+          <li className="breadcrumb-item">
+            <Link
+              to={`/products?category=${product.category}`}
+              className="text-decoration-none"
+            >
+              {categoryLabel}
+            </Link>
+          </li>
           <li className="breadcrumb-item active text-truncate" aria-current="page">
             {product.name}
           </li>
