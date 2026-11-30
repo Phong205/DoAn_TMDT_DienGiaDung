@@ -11,6 +11,10 @@ import PriceRangeFilter from '../components/PriceRangeFilter';
 // Số sản phẩm hiển thị trên mỗi trang
 const PAGE_SIZE = 6;
 
+// Phần trăm giảm giá của 1 sản phẩm
+const discountPercent = (p) =>
+  p.originalPrice > p.price ? (1 - p.price / p.originalPrice) * 100 : 0;
+
 function ProductList() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -97,6 +101,8 @@ function ProductList() {
         return [...result].sort((a, b) => b.price - a.price);
       case 'rating':
         return [...result].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      case 'discount':
+        return [...result].sort((a, b) => discountPercent(b) - discountPercent(a));
       default:
         return result;
     }
@@ -229,6 +235,7 @@ function ProductList() {
                   <option value="price-asc">Giá tăng dần</option>
                   <option value="price-desc">Giá giảm dần</option>
                   <option value="rating">Đánh giá cao</option>
+                  <option value="discount">Giảm giá sốc</option>
                 </select>
               </div>
             </div>
