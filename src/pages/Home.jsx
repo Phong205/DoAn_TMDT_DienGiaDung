@@ -1,5 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../features/cartSlice';
 import { formatPrice, getProducts, FALLBACK_IMG } from '../services/productApi';
 
 const CATEGORIES = [
@@ -13,11 +15,24 @@ const CATEGORIES = [
     { name: 'Lò Vi Sóng & Bếp Từ', icon: '🍲', code: 'nha-bep' },
 ];
 
+const QUICK_KEYWORDS = ['Tủ lạnh', 'Máy giặt', 'Nồi chiên', 'Điều hòa', 'Lọc không khí'];
+
+const COMMITMENTS = [
+    { icon: '🛡️', title: '100% Chính Hãng', desc: 'Cam kết nguồn gốc rõ ràng, tem phiếu bảo hành đầy đủ.' },
+    { icon: '💳', title: 'Trả Góp 0%', desc: 'Hỗ trợ trả góp linh hoạt, duyệt nhanh nhiều thiết bị.' },
+    { icon: '🚚', title: 'Giao & Lắp Đặt', desc: 'Giao hàng tận nơi, hỗ trợ lắp đặt và hướng dẫn tại nhà.' },
+    { icon: '🔄', title: 'Đổi Trả 7 Ngày', desc: 'Đổi mới nhanh chóng nếu sản phẩm lỗi từ nhà sản xuất.' },
+];
+
 function Home() {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedCategory, setSelectedCategory] = useState('');
     const [topPeriod, setTopPeriod] = useState('1m');
+    const [addedId, setAddedId] = useState(null);
+    const [quickKeyword, setQuickKeyword] = useState('');
 
     useEffect(() => {
         getProducts()
@@ -49,8 +64,70 @@ function Home() {
             .slice(0, 5);
     }, [products, topPeriod]);
 
+    const handleQuickAdd = (product) => {
+        dispatch(addToCart({ ...product, quantity: 1 }));
+        setAddedId(product.id);
+        setTimeout(() => {
+            setAddedId((prev) => (prev === product.id ? null : prev));
+        }, 1500);
+    };
+
+    const handleQuickSearch = (e) => {
+        e.preventDefault();
+        const trimmed = quickKeyword.trim();
+        if (!trimmed) {
+            navigate('/products');
+            return;
+        }
+        navigate(`/products?keyword=${encodeURIComponent(trimmed)}`);
+    };
+
     return (
         <div className="container py-4">
+            <section className="mb-4 p-3 p-md-4 rounded-3 bg-white border shadow-sm">
+                <form onSubmit={handleQuickSearch} className="row g-2 align-items-center">
+                    <div className="col-md-8">
+                        <div className="input-group">
+                            <span className="input-group-text bg-white">🔍</span>
+                            <input
+                                type="text"
+                                className="form-control"
+                                placeholder="Tìm nhanh tủ lạnh, máy giặt, nồi chiên không dầu..."
+                                value={quickKeyword}
+                                onChange={(e) => setQuickKeyword(e.target.value)}
+                            />
+                            {quickKeyword && (
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-secondary"
+                                    onClick={() => setQuickKeyword('')}
+                                >
+                                    Xóa
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                    <div className="col-md-4 d-grid">
+                        <button type="submit" className="btn btn-warning fw-bold text-dark">
+                            Tìm Kiếm Sản Phẩm
+                        </button>
+                    </div>
+                </form>
+                <div className="d-flex flex-wrap align-items-center gap-2 mt-2 small">
+                    <span className="text-muted">Gợi ý nhanh:</span>
+                    {QUICK_KEYWORDS.map((kw) => (
+                        <button
+                            key={kw}
+                            type="button"
+                            className="btn btn-sm btn-light border rounded-pill py-0 px-2"
+                            onClick={() => navigate(`/products?keyword=${encodeURIComponent(kw)}`)}
+                        >
+                            {kw}
+                        </button>
+                    ))}
+                </div>
+            </section>
+
             <div className="row g-3 mb-5">
                 <div className="col-lg-8">
                     <div id="homeBannerCarousel" className="carousel slide rounded-3 overflow-hidden shadow-sm h-100" data-bs-ride="carousel">
@@ -195,9 +272,9 @@ function Home() {
                             topSellingProducts.map((item, index) => (
                                 <tr key={item.id}>
                                     <td>
-                                            <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
-                                                #{index + 1}
-                                            </span>
+                                        <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
+                                            #{index + 1}
+                                        </span>
                                     </td>
                                     <td>
                                         <div className="d-flex align-items-center gap-2">
@@ -235,46 +312,81 @@ function Home() {
                 </div>
             </section>
 
-            <div className="row mb-3">
-                <div className="col-12">
-                    <h2 className="fw-bold mb-3">Sản Phẩm Nổi Bật</h2>
+            <section className="mb-5">
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h2 className="fw-bold mb-0">Sản Phẩm Nổi Bật</h2>
+                    <Link
+                        to={selectedCategory ? `/products?category=${selectedCategory}` : '/products'}
+                        className="btn btn-sm btn-outline-dark"
+                    >
+                        Xem tất cả
+                    </Link>
                 </div>
-            </div>
 
-            {loading ? (
-                <div className="text-center py-5">
-                    <div className="spinner-border text-warning" role="status">
-                        <span className="visually-hidden">Đang tải...</span>
+                {loading ? (
+                    <div className="text-center py-5">
+                        <div className="spinner-border text-warning" role="status">
+                            <span className="visually-hidden">Đang tải...</span>
+                        </div>
                     </div>
-                </div>
-            ) : (
-                <div className="row">
-                    {filteredProducts.slice(0, 4).map((product) => (
-                        <div className="col-md-3 mb-4" key={product.id}>
-                            <div className="card h-100 shadow-sm border-0">
-                                <img
-                                    src={product.image || FALLBACK_IMG}
-                                    className="card-img-top p-3"
-                                    alt={product.name}
-                                    style={{ height: '200px', objectFit: 'contain' }}
-                                    onError={(e) => {
-                                        e.currentTarget.src = FALLBACK_IMG;
-                                    }}
-                                />
-                                <div className="card-body d-flex flex-column">
-                                    <h5 className="card-title fs-6 fw-bold">{product.name}</h5>
-                                    <p className="text-danger fw-bold fs-5 mt-auto">
-                                        {formatPrice(product.price)}
-                                    </p>
-                                    <Link to={`/product/${product.id}`} className="btn btn-outline-dark btn-sm mt-2">
-                                        Xem Chi Tiết
-                                    </Link>
+                ) : filteredProducts.length === 0 ? (
+                    <div className="alert alert-light border text-center">
+                        Chưa có sản phẩm nào thuộc danh mục này.
+                    </div>
+                ) : (
+                    <div className="row">
+                        {filteredProducts.slice(0, 4).map((product) => (
+                            <div className="col-md-3 mb-4" key={product.id}>
+                                <div className="card h-100 shadow-sm border-0">
+                                    <img
+                                        src={product.image || FALLBACK_IMG}
+                                        className="card-img-top p-3"
+                                        alt={product.name}
+                                        style={{ height: '200px', objectFit: 'contain' }}
+                                        onError={(e) => {
+                                            e.currentTarget.src = FALLBACK_IMG;
+                                        }}
+                                    />
+                                    <div className="card-body d-flex flex-column">
+                                        <h5 className="card-title fs-6 fw-bold">{product.name}</h5>
+                                        <p className="text-danger fw-bold fs-5 mt-auto mb-2">
+                                            {formatPrice(product.price)}
+                                        </p>
+                                        <div className="d-grid gap-1">
+                                            <button
+                                                type="button"
+                                                className={`btn btn-sm ${
+                                                    addedId === product.id ? 'btn-success' : 'btn-warning text-dark fw-semibold'
+                                                }`}
+                                                onClick={() => handleQuickAdd(product)}
+                                            >
+                                                {addedId === product.id ? 'Đã thêm vào giỏ' : 'Thêm vào giỏ'}
+                                            </button>
+                                            <Link to={`/product/${product.id}`} className="btn btn-outline-dark btn-sm">
+                                                Xem Chi Tiết
+                                            </Link>
+                                        </div>
+                                    </div>
                                 </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </section>
+
+            <section className="mb-2">
+                <div className="row g-3">
+                    {COMMITMENTS.map((item) => (
+                        <div className="col-6 col-lg-3" key={item.title}>
+                            <div className="p-3 h-100 rounded-3 bg-white border shadow-sm">
+                                <div className="fs-4 mb-2">{item.icon}</div>
+                                <h6 className="fw-bold mb-1">{item.title}</h6>
+                                <p className="small text-muted mb-0">{item.desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
-            )}
+            </section>
         </div>
     );
 }
