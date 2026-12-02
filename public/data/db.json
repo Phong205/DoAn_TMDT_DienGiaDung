@@ -106,7 +106,7 @@
       "category": "noi-chien",
       "price": 2490000,
       "originalPrice": 2990000,
-      "image": "https://meta.vn/Data/image/2021/12/08/noi-chien-khong-dau-dien-tu-philips-hd9252-4-1-lit-g.jpg",
+      "image": "https://meta.vn/Data/image/2021/12/08/noi-chien-khong-dau-dien-tu-philips-hd9252-4-1-lit-9.jpg",
       "brand": "Philips",
       "rating": 4.8,
       "specs": {
@@ -168,6 +168,60 @@
       "specs": {
         "congSuat": "45W"
       }
+    }
+  ],
+  "coupons": [
+    {
+      "id": 1,
+      "code": "GIAM10",
+      "description": "Giảm 10% (tối đa 500.000 ₫) cho đơn từ 1 triệu",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "maxDiscount": 500000,
+      "minOrder": 1000000,
+      "expiresAt": "2027-12-31T23:59:59+07:00",
+      "active": true
+    },
+    {
+      "id": 2,
+      "code": "GIAM200K",
+      "description": "Giảm 200.000 ₫ cho đơn từ 2 triệu",
+      "discountType": "fixed",
+      "discountValue": 200000,
+      "minOrder": 2000000,
+      "expiresAt": "2027-12-31T23:59:59+07:00",
+      "active": true
+    },
+    {
+      "id": 3,
+      "code": "BEP15",
+      "description": "Giảm 15% (tối đa 300.000 ₫) cho nồi cơm điện và nồi chiên",
+      "discountType": "percentage",
+      "discountValue": 15,
+      "maxDiscount": 300000,
+      "categories": [
+        "noi-com",
+        "noi-chien"
+      ],
+      "expiresAt": "2027-12-31T23:59:59+07:00",
+      "active": true
+    },
+    {
+      "id": 4,
+      "code": "HETHAN",
+      "description": "Mã đã hết hạn (dùng để thử báo lỗi)",
+      "discountType": "fixed",
+      "discountValue": 100000,
+      "expiresAt": "2025-01-01T00:00:00+07:00",
+      "active": true
+    },
+    {
+      "id": 5,
+      "code": "TATMA",
+      "description": "Mã đã bị tắt (dùng để thử báo lỗi)",
+      "discountType": "fixed",
+      "discountValue": 100000,
+      "active": false
     }
   ]
 }
