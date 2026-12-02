@@ -37,8 +37,8 @@ const saveCartToLocalStorage = (state) => {
     localStorage.setItem('cartItems', JSON.stringify(state.items));
     localStorage.setItem('totalQuantity', JSON.stringify(state.totalQuantity));
     localStorage.setItem('totalAmount', JSON.stringify(state.totalAmount));
-    if (state.coupon) {
-        localStorage.setItem('cartCoupon', JSON.stringify(state.coupon));
+    if (state.couponCode) {
+        localStorage.setItem('cartCoupon', JSON.stringify(state.couponCode));
     } else {
         localStorage.removeItem('cartCoupon');
     }
