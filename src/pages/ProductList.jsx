@@ -3,18 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   getProducts,
   formatPrice,
-  FALLBACK_IMG,
   CATEGORY_LABELS,
+  matchPrice,
 } from '../services/productApi';
+import PriceRangeFilter from '../components/PriceRangeFilter';
 
-// Các khoảng giá cho bộ lọc
-const PRICE_RANGES = [
-  { value: 'all', label: 'Tất cả', min: 0, max: Infinity },
-  { value: 'u2', label: 'Dưới 2 triệu', min: 0, max: 2000000 },
-  { value: '2-5', label: '2 - 5 triệu', min: 2000000, max: 5000000 },
-  { value: '5-10', label: '5 - 10 triệu', min: 5000000, max: 10000000 },
-  { value: 'o10', label: 'Trên 10 triệu', min: 10000000, max: Infinity },
-];
+// Số sản phẩm hiển thị trên mỗi trang
+const PAGE_SIZE = 6;
 
 function ProductList() {
   const [products, setProducts] = useState([]);
@@ -22,11 +17,13 @@ function ProductList() {
   const [error, setError] = useState('');
 
   // State bộ lọc
-  const [priceRange, setPriceRange] = useState('all');
+  // Mức giá đang lọc: null = tất cả, { presets: [...] } hoặc { min, max }
+  const [priceRange, setPriceRange] = useState(null);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [category, setCategory] = useState('all');
   const [sortBy, setSortBy] = useState('default');
   const [keyword, setKeyword] = useState('');
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     getProducts()
@@ -35,7 +32,7 @@ function ProductList() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Danh sách thương hiệu / danh mục lấy tự động từ dữ liệu
+  // Danh sách thương hiệu
   const brands = useMemo(
     () => [...new Set(products.map((p) => p.brand))].sort(),
     [products]
@@ -45,27 +42,39 @@ function ProductList() {
     [products]
   );
 
+  const priceMax = useMemo(() => {
+    const highest = Math.max(0, ...products.map((p) => p.price));
+    return Math.max(1000000, Math.ceil(highest / 1000000) * 1000000);
+  }, [products]);
+
+  // Đổi bộ lọc thì quay về trang 1
+  const changeFilter = (setter) => (value) => {
+    setter(value);
+    setPage(1);
+  };
+
   const toggleBrand = (brand) => {
+    setPage(1);
     setSelectedBrands((prev) =>
       prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
     );
   };
 
   const resetFilters = () => {
-    setPriceRange('all');
+    setPriceRange(null);
     setSelectedBrands([]);
     setCategory('all');
     setSortBy('default');
     setKeyword('');
+    setPage(1);
   };
 
   // Lọc + sắp xếp
   const filteredProducts = useMemo(() => {
-    const range = PRICE_RANGES.find((r) => r.value === priceRange);
     const kw = keyword.trim().toLowerCase();
 
     const result = products.filter((p) => {
-      const inPrice = p.price >= range.min && p.price < range.max;
+      const inPrice = matchPrice(p.price, priceRange);
       const inBrand =
         selectedBrands.length === 0 || selectedBrands.includes(p.brand);
       const inCategory = category === 'all' || p.category === category;
@@ -84,6 +93,19 @@ function ProductList() {
         return result;
     }
   }, [products, priceRange, selectedBrands, category, sortBy, keyword]);
+
+  // Phân trang
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageProducts = filteredProducts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
+
+  const goToPage = (n) => {
+    setPage(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   if (loading) {
     return (
@@ -124,14 +146,14 @@ function ProductList() {
               className="form-control mb-3"
               placeholder="Tìm theo tên..."
               value={keyword}
-              onChange={(e) => setKeyword(e.target.value)}
+              onChange={(e) => changeFilter(setKeyword)(e.target.value)}
             />
 
             <h6 className="fw-bold">Danh mục</h6>
             <select
               className="form-select mb-3"
               value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              onChange={(e) => changeFilter(setCategory)(e.target.value)}
             >
               <option value="all">Tất cả danh mục</option>
               {categories.map((c) => (
@@ -141,22 +163,11 @@ function ProductList() {
               ))}
             </select>
 
-            <h6 className="fw-bold">Khoảng giá</h6>
-            {PRICE_RANGES.map((r) => (
-              <div className="form-check" key={r.value}>
-                <input
-                  className="form-check-input"
-                  type="radio"
-                  name="priceRange"
-                  id={`price-${r.value}`}
-                  checked={priceRange === r.value}
-                  onChange={() => setPriceRange(r.value)}
-                />
-                <label className="form-check-label" htmlFor={`price-${r.value}`}>
-                  {r.label}
-                </label>
-              </div>
-            ))}
+            <PriceRangeFilter
+              max={priceMax}
+              value={priceRange}
+              onChange={changeFilter(setPriceRange)}
+            />
 
             <h6 className="fw-bold mt-3">Thương hiệu</h6>
             {brands.map((brand) => (
@@ -191,7 +202,7 @@ function ProductList() {
               id="sortBy"
               className="form-select form-select-sm"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => changeFilter(setSortBy)(e.target.value)}
             >
               <option value="default">Mặc định</option>
               <option value="price-asc">Giá tăng dần</option>
@@ -207,7 +218,7 @@ function ProductList() {
           </div>
         ) : (
           <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-            {filteredProducts.map((p) => {
+            {pageProducts.map((p) => {
               const discount =
                 p.originalPrice > p.price
                   ? Math.round((1 - p.price / p.originalPrice) * 100)
@@ -226,7 +237,6 @@ function ProductList() {
                         alt={p.name}
                         className="card-img-top p-3"
                         style={{ height: 200, objectFit: 'contain' }}
-                        onError={(e) => (e.currentTarget.src = FALLBACK_IMG)}
                       />
                     </Link>
                     <div className="card-body d-flex flex-column">
@@ -262,6 +272,44 @@ function ProductList() {
               );
             })}
           </div>
+        )}
+
+        {/* ===== Phân trang ===== */}
+        {totalPages > 1 && (
+          <nav className="mt-4" aria-label="Phân trang sản phẩm">
+            <ul className="pagination justify-content-center">
+              <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
+                <button
+                  className="page-link"
+                  onClick={() => goToPage(currentPage - 1)}
+                  aria-label="Trang trước"
+                >
+                  &laquo;
+                </button>
+              </li>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+                <li
+                  key={n}
+                  className={`page-item ${n === currentPage ? 'active' : ''}`}
+                >
+                  <button className="page-link" onClick={() => goToPage(n)}>
+                    {n}
+                  </button>
+                </li>
+              ))}
+              <li
+                className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}
+              >
+                <button
+                  className="page-link"
+                  onClick={() => goToPage(currentPage + 1)}
+                  aria-label="Trang sau"
+                >
+                  &raquo;
+                </button>
+              </li>
+            </ul>
+          </nav>
         )}
       </section>
     </div>
