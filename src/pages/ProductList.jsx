@@ -5,6 +5,8 @@ import {
   formatPrice,
   CATEGORY_LABELS,
   matchPrice,
+  getRecentlyViewedIds,
+  clearRecentlyViewed,
 } from '../services/productApi';
 import PriceRangeFilter from '../components/PriceRangeFilter';
 
@@ -27,6 +29,8 @@ function ProductList() {
   const [sortBy, setSortBy] = useState('default');
   const [keyword, setKeyword] = useState('');
   const [page, setPage] = useState(1);
+  // Id các sản phẩm đã xem (đọc từ localStorage 1 lần khi mở trang)
+  const [recentIds, setRecentIds] = useState(getRecentlyViewedIds);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const urlCategory = searchParams.get('category');
@@ -127,6 +131,16 @@ function ProductList() {
     } else {
       setSearchParams({ category: value });
     }
+  };
+
+  // Ghép id đã xem với dữ liệu sản phẩm
+  const recentProducts = recentIds
+    .map((rid) => products.find((p) => String(p.id) === rid))
+    .filter(Boolean);
+
+  const handleClearRecent = () => {
+    clearRecentlyViewed();
+    setRecentIds([]);
   };
 
   const goToPage = (n) => {
@@ -341,6 +355,36 @@ function ProductList() {
             )}
           </section>
         </div>
+
+        {/* ===== Sản phẩm đã xem gần đây ===== */}
+        {recentProducts.length > 0 && (
+            <section className="mt-5 text-start">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h5 className="mb-0">Sản phẩm đã xem gần đây</h5>
+              </div>
+              <div className="row row-cols-4 row-cols-lg-6 g-3">
+                {recentProducts.map((p) => (
+                    <div className="col" key={p.id}>
+                      <Link
+                          to={`/product/${p.id}`}
+                          className="card h-100 shadow-sm text-decoration-none text-dark"
+                      >
+                        <img
+                            src={p.image}
+                            alt={p.name}
+                            className="card-img-top p-2"
+                            style={{ height: 110, objectFit: 'contain' }}
+                        />
+                        <div className="card-body p-2">
+                          <div className="small text-truncate" title={p.name}>{p.name}</div>
+                          <div className="small text-danger fw-bold">{formatPrice(p.price)}</div>
+                        </div>
+                      </Link>
+                    </div>
+                ))}
+              </div>
+            </section>
+        )}
       </div>
   );
 }
