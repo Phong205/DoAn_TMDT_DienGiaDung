@@ -78,3 +78,34 @@ export function matchPrice(price, filter) {
   }
   return price >= filter.min && price <= filter.max;
 }
+
+// Sản phẩm đã xem gần đây
+const RECENT_KEY = 'recentlyViewed';
+const RECENT_LIMIT = 8;
+
+// Lấy danh sách id đã xem, mới nhất đứng đầu
+export function getRecentlyViewedIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(RECENT_KEY));
+    return Array.isArray(ids) ? ids : [];
+    } catch {
+    return [];
+  }
+}
+
+// Ghi nhận vừa xem 1 sản phẩm
+export function addRecentlyViewed(id) {
+  const key = String(id);
+  const ids = [key, ...getRecentlyViewedIds().filter((x) => x !== key)];
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(ids.slice(0, RECENT_LIMIT)));
+    } catch {
+  }
+}
+
+export function clearRecentlyViewed() {
+  try {
+    localStorage.removeItem(RECENT_KEY);
+    } catch {
+  }
+}

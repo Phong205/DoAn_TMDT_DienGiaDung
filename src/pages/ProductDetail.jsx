@@ -5,6 +5,7 @@ import { addToCart } from '../features/cartSlice';
 import {
   getProductById,
   getProducts,
+  addRecentlyViewed,
   formatPrice,
   SPEC_LABELS,
   CATEGORY_LABELS,
@@ -29,7 +30,10 @@ function ProductDetail() {
     getProductById(id)
       .catch(() => null)
       .then((product) => {
-        if (!cancelled) setResult({ id, product });
+        if (cancelled) return;
+        setResult({ id, product });
+        // Lưu vào danh sách "Sản phẩm đã xem gần đây"
+        if (product) addRecentlyViewed(product.id);
       });
     return () => {
       cancelled = true;

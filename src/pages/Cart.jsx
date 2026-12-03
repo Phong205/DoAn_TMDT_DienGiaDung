@@ -112,7 +112,7 @@ function Cart() {
                                     </div>
                                 </div>
 
-                                <div className="input-group" style={{ width: 140 }}>
+                                <div className="input-group flex-nowrap flex-shrink-0" style={{ width: 140 }}>
                                     <button
                                         className="btn btn-outline-secondary"
                                         disabled={item.quantity <= 1}
