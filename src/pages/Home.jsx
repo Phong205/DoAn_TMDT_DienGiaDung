@@ -24,6 +24,13 @@ const COMMITMENTS = [
     { icon: '🔄', title: 'Đổi Trả 7 Ngày', desc: 'Đổi mới nhanh chóng nếu sản phẩm lỗi từ nhà sản xuất.' },
 ];
 
+const normalizeText = (str = '') =>
+    str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+
 function Home() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -49,6 +56,21 @@ function Home() {
         }
         return products.filter((item) => item.category === selectedCategory);
     }, [products, selectedCategory]);
+
+    const searchSuggestions = useMemo(() => {
+        const kw = normalizeText(quickKeyword.trim());
+        if (!kw) return [];
+
+        const tokens = kw.split(/\s+/).filter(Boolean);
+        return products
+            .filter((p) => {
+                const haystack = normalizeText(
+                    `${p.name || ''} ${p.brand || ''} ${p.category || ''}`
+                );
+                return tokens.every((t) => haystack.includes(t));
+            })
+            .slice(0, 6);
+    }, [products, quickKeyword]);
 
     const topSellingProducts = useMemo(() => {
         const factor = topPeriod === '1m' ? 1 : topPeriod === '3m' ? 3 : 11;
@@ -86,7 +108,7 @@ function Home() {
         <div className="container py-4">
             <section className="mb-4 p-3 p-md-4 rounded-3 bg-white border shadow-sm">
                 <form onSubmit={handleQuickSearch} className="row g-2 align-items-center">
-                    <div className="col-md-8">
+                    <div className="col-md-8 position-relative">
                         <div className="input-group">
                             <span className="input-group-text bg-white">🔍</span>
                             <input
@@ -106,6 +128,56 @@ function Home() {
                                 </button>
                             )}
                         </div>
+
+                        {quickKeyword.trim().length > 0 && (
+                            <div
+                                className="list-group position-absolute start-0 end-0 mt-1 shadow bg-white rounded-3 overflow-hidden"
+                                style={{ zIndex: 1050 }}
+                            >
+                                {searchSuggestions.length > 0 ? (
+                                    <>
+                                        {searchSuggestions.map((item) => (
+                                            <Link
+                                                key={item.id}
+                                                to={`/product/${item.id}`}
+                                                className="list-group-item list-group-item-action d-flex align-items-center justify-content-between gap-2 py-2"
+                                            >
+                                                <div className="d-flex align-items-center gap-2 min-w-0">
+                                                    <img
+                                                        src={item.image || FALLBACK_IMG}
+                                                        alt={item.name}
+                                                        style={{ width: 38, height: 38, objectFit: 'contain' }}
+                                                        className="border rounded p-1 bg-white flex-shrink-0"
+                                                        onError={(e) => {
+                                                            e.currentTarget.src = FALLBACK_IMG;
+                                                        }}
+                                                    />
+                                                    <div className="text-truncate">
+                                                        <div className="small fw-semibold text-truncate">{item.name}</div>
+                                                        <div className="text-muted" style={{ fontSize: '0.75rem' }}>
+                                                            {item.brand || 'Chính hãng'}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <span className="small fw-bold text-danger text-nowrap">
+                                                    {formatPrice(item.price)}
+                                                </span>
+                                            </Link>
+                                        ))}
+                                        <button
+                                            type="submit"
+                                            className="list-group-item list-group-item-action text-center small fw-semibold text-primary bg-light"
+                                        >
+                                            Xem tất cả kết quả cho &ldquo;{quickKeyword.trim()}&rdquo;
+                                        </button>
+                                    </>
+                                ) : (
+                                    <div className="list-group-item small text-muted py-3 text-center">
+                                        Không tìm thấy sản phẩm phù hợp với &ldquo;{quickKeyword.trim()}&rdquo;.
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     </div>
                     <div className="col-md-4 d-grid">
                         <button type="submit" className="btn btn-warning fw-bold text-dark">
