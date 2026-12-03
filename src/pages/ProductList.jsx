@@ -15,7 +15,7 @@ const PAGE_SIZE = 6;
 
 // Phần trăm giảm giá của 1 sản phẩm
 const discountPercent = (p) =>
-  p.originalPrice > p.price ? (1 - p.price / p.originalPrice) * 100 : 0;
+    p.originalPrice > p.price ? (1 - p.price / p.originalPrice) * 100 : 0;
 
 function ProductList() {
   const [products, setProducts] = useState([]);
@@ -27,13 +27,14 @@ function ProductList() {
   const [priceRange, setPriceRange] = useState(null);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [sortBy, setSortBy] = useState('default');
-  const [keyword, setKeyword] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category');
+  const urlKeyword = searchParams.get('keyword') || '';
+  const [keyword, setKeyword] = useState(urlKeyword);
   const [page, setPage] = useState(1);
   // Id các sản phẩm đã xem (đọc từ localStorage 1 lần khi mở trang)
   const [recentIds, setRecentIds] = useState(getRecentlyViewedIds);
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const urlCategory = searchParams.get('category');
   const [manualCategory, setManualCategory] = useState(null);
   const category = urlCategory || manualCategory || 'all';
 
@@ -79,9 +80,11 @@ function ProductList() {
     setSortBy('default');
     setKeyword('');
     setPage(1);
-    if (urlCategory) {
-      searchParams.delete('category');
-      setSearchParams(searchParams);
+    if (urlCategory || urlKeyword) {
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete('category');
+      nextParams.delete('keyword');
+      setSearchParams(nextParams);
     }
   };
 
@@ -123,20 +126,19 @@ function ProductList() {
   const handleCategoryChange = (value) => {
     setManualCategory(value === 'all' ? null : value);
     setPage(1);
+    const nextParams = new URLSearchParams(searchParams);
     if (value === 'all') {
-      if (urlCategory) {
-        searchParams.delete('category');
-        setSearchParams(searchParams);
-      }
+      nextParams.delete('category');
     } else {
-      setSearchParams({ category: value });
+      nextParams.set('category', value);
     }
+    setSearchParams(nextParams);
   };
 
   // Ghép id đã xem với dữ liệu sản phẩm
   const recentProducts = recentIds
-    .map((rid) => products.find((p) => String(p.id) === rid))
-    .filter(Boolean);
+      .map((rid) => products.find((p) => String(p.id) === rid))
+      .filter(Boolean);
 
   const handleClearRecent = () => {
     clearRecentlyViewed();
