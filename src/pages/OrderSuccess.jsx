@@ -17,7 +17,7 @@ function OrderSuccess() {
         }
     }, [orderId]);
 
-
+    // Vào thẳng /checkout/success mà chưa đặt hàng thì về trang chủ
     if (!orderId) {
         return <Navigate to="/" replace />;
     }
