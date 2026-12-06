@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { clearCart } from '../features/cartSlice';
@@ -27,6 +27,9 @@ function Checkout() {
     const [error, setError] = useState('');
     // Cờ này ngăn trang tự quay về /cart ngay sau khi clearCart() làm giỏ rỗng
     const [submitted, setSubmitted] = useState(false);
+    // Đang xử lý đặt hàng: khóa nút để không tạo trùng đơn khi bấm đúp
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const submittingRef = useRef(false); // chặn ngay lập tức, không chờ React vẽ lại
 
     // Giỏ trống mà chưa đặt hàng thì quay về giỏ hàng
     if (items.length === 0 && !submitted) {
@@ -39,6 +42,7 @@ function Checkout() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (submittingRef.current) return; // đã bấm rồi thì bỏ qua
 
         const customer = {
             fullName: form.fullName.trim(),
@@ -62,20 +66,39 @@ function Checkout() {
             customer,
             items,
             totalQuantity,
-            subtotal, // tạm tính trước giảm giá
+            subtotal,
             couponCode: couponValid ? couponCode : null,
             discountAmount,
-            totalAmount: finalAmount, // số tiền khách phải trả
+            totalAmount: finalAmount,
             paymentMethod: 'COD',
             status: 'Chờ xác nhận',
         };
 
-        // Lưu đơn hàng vào localStorage
+        submittingRef.current = true;
+        setIsSubmitting(true);
+
+        // Lưu đơn hàng vào localStorage; thất bại thì báo lỗi và KHÔNG xóa giỏ
+        let saved;
         try {
-            const oldOrders = JSON.parse(localStorage.getItem('orders')) || [];
-            localStorage.setItem('orders', JSON.stringify([order, ...oldOrders]));
+            const oldOrders = JSON.parse(localStorage.getItem('orders'));
+            const list = Array.isArray(oldOrders) ? oldOrders : [];
+            localStorage.setItem('orders', JSON.stringify([order, ...list]));
+            saved = true;
         } catch {
-            localStorage.setItem('orders', JSON.stringify([order]));
+            try {
+                // Dữ liệu cũ hỏng: lưu lại chỉ riêng đơn mới
+                localStorage.setItem('orders', JSON.stringify([order]));
+                saved = true;
+            } catch {
+                saved = false; // trình duyệt không cho ghi (đầy bộ nhớ, chế độ riêng tư...)
+            }
+        }
+
+        if (!saved) {
+            setError('Không lưu được đơn hàng. Giỏ hàng của bạn vẫn được giữ, vui lòng thử lại.');
+            submittingRef.current = false;
+            setIsSubmitting(false);
+            return;
         }
 
         setSubmitted(true);
@@ -149,15 +172,15 @@ function Checkout() {
                             <button
                                 type="submit"
                                 className="btn btn-warning fw-bold text-dark"
-                                disabled={Boolean(couponCode) && !couponsLoaded}
+                                disabled={isSubmitting || (Boolean(couponCode) && !couponsLoaded)}
                             >
-                                Đặt hàng
+                                {isSubmitting ? 'Đang xử lý...' : 'Đặt hàng'}
                             </button>
                         </div>
                     </form>
                 </div>
 
-                {/* Tóm tắt đơn */}
+
                 <div className="col-lg-5">
                     <div className="card shadow-sm">
                         <div className="card-body">

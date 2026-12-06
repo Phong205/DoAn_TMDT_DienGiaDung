@@ -113,7 +113,7 @@ export function validateCoupon(code, { coupons = [], items = [], subtotal, now =
             discountAmount = Math.min(discountAmount, Number(coupon.maxDiscount));
         }
     } else if (coupon.discountType === 'fixed') {
-        discountAmount = value;
+        discountAmount = Math.min(value, eligibleSubtotal);
     } else {
         return invalid('Loại giảm giá không được hỗ trợ.');
     }
