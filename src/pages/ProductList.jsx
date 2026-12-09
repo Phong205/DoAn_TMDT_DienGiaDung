@@ -1,51 +1,46 @@
-import { useEffect, useMemo, useState } from 'react';
+import {useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  getProducts,
   formatPrice,
+  FALLBACK_IMG,
   CATEGORY_LABELS,
   matchPrice,
   getRecentlyViewedIds,
   clearRecentlyViewed,
 } from '../services/productApi';
+import { useAPI } from '../hooks/useAPI';
 import PriceRangeFilter from '../components/PriceRangeFilter';
 
-// Số sản phẩm hiển thị trên mỗi trang
 const PAGE_SIZE = 6;
 
-// Phần trăm giảm giá của 1 sản phẩm
 const discountPercent = (p) =>
     p.originalPrice > p.price ? (1 - p.price / p.originalPrice) * 100 : 0;
 
-function ProductList() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+const normalizeText = (str = '') =>
+    str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
 
-  // State bộ lọc
-  // Mức giá đang lọc: null = tất cả, { presets: [...] } hoặc { min, max }
+function ProductList() {
+  const { data: products, loading, error } = useAPI('http://localhost:3000/products', []);
+
   const [priceRange, setPriceRange] = useState(null);
   const [selectedBrands, setSelectedBrands] = useState([]);
   const [sortBy, setSortBy] = useState('default');
   const [searchParams, setSearchParams] = useSearchParams();
   const urlCategory = searchParams.get('category');
   const urlKeyword = searchParams.get('keyword') || '';
-  const [keyword, setKeyword] = useState(urlKeyword);
+  const [keywordState, setKeywordState] = useState({ url: urlKeyword, value: urlKeyword });
+  const keyword = keywordState.url === urlKeyword ? keywordState.value : urlKeyword;
+  const setKeyword = (value) => setKeywordState({ url: urlKeyword, value });
   const [page, setPage] = useState(1);
-  // Id các sản phẩm đã xem (đọc từ localStorage 1 lần khi mở trang)
   const [recentIds, setRecentIds] = useState(getRecentlyViewedIds);
 
   const [manualCategory, setManualCategory] = useState(null);
   const category = urlCategory || manualCategory || 'all';
 
-  useEffect(() => {
-    getProducts()
-        .then(setProducts)
-        .catch(() => setError('Không tải được danh sách sản phẩm.'))
-        .finally(() => setLoading(false));
-  }, []);
-
-  // Danh sách thương hiệu
   const brands = useMemo(
       () => [...new Set(products.map((p) => p.brand))].sort(),
       [products]
@@ -60,7 +55,6 @@ function ProductList() {
     return Math.max(1000000, Math.ceil(highest / 1000000) * 1000000);
   }, [products]);
 
-  // Đổi bộ lọc thì quay về trang 1
   const changeFilter = (setter) => (value) => {
     setter(value);
     setPage(1);
@@ -88,16 +82,17 @@ function ProductList() {
     }
   };
 
-  // Lọc + sắp xếp
   const filteredProducts = useMemo(() => {
-    const kw = keyword.trim().toLowerCase();
+    const kw = normalizeText(keyword.trim());
+    const tokens = kw ? kw.split(/\s+/).filter(Boolean) : [];
 
     const result = products.filter((p) => {
       const inPrice = matchPrice(p.price, priceRange);
       const inBrand =
           selectedBrands.length === 0 || selectedBrands.includes(p.brand);
       const inCategory = category === 'all' || p.category === category;
-      const inKeyword = !kw || p.name.toLowerCase().includes(kw);
+      const haystack = normalizeText(`${p.name || ''} ${p.brand || ''} ${p.category || ''}`);
+      const inKeyword = tokens.length === 0 || tokens.every((t) => haystack.includes(t));
       return inPrice && inBrand && inCategory && inKeyword;
     });
 
@@ -115,7 +110,6 @@ function ProductList() {
     }
   }, [products, priceRange, selectedBrands, category, sortBy, keyword]);
 
-  // Phân trang
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageProducts = filteredProducts.slice(
@@ -135,7 +129,6 @@ function ProductList() {
     setSearchParams(nextParams);
   };
 
-  // Ghép id đã xem với dữ liệu sản phẩm
   const recentProducts = recentIds
       .map((rid) => products.find((p) => String(p.id) === rid))
       .filter(Boolean);
@@ -170,16 +163,12 @@ function ProductList() {
   return (
       <div className="container py-4">
         <div className="row text-start">
-          {/* ===== Cột bộ lọc ===== */}
           <aside className="col-lg-3 mb-4">
             <div className="card shadow-sm">
               <div className="card-body">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <h5 className="mb-0">Bộ lọc</h5>
-                  <button
-                      className="btn btn-link btn-sm p-0"
-                      onClick={resetFilters}
-                  >
+                  <button className="btn btn-link btn-sm p-0" onClick={resetFilters}>
                     Xóa lọc
                   </button>
                 </div>
@@ -231,12 +220,11 @@ function ProductList() {
             </div>
           </aside>
 
-          {/* ===== Danh sách sản phẩm ===== */}
           <section className="col-lg-9">
             <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-          <span className="text-muted">
-            Tìm thấy <strong>{filteredProducts.length}</strong> sản phẩm
-          </span>
+                        <span className="text-muted">
+                            Tìm thấy <strong>{filteredProducts.length}</strong> sản phẩm
+                        </span>
               <div className="d-flex align-items-center gap-2">
                 <label htmlFor="sortBy" className="text-nowrap mb-0">
                   Sắp xếp:
@@ -272,15 +260,18 @@ function ProductList() {
                           <div className="card h-100 shadow-sm position-relative">
                             {discount > 0 && (
                                 <span className="badge bg-danger position-absolute top-0 start-0 m-2">
-                        -{discount}%
-                      </span>
+                                                    -{discount}%
+                                                </span>
                             )}
                             <Link to={`/product/${p.id}`}>
                               <img
-                                  src={p.image}
+                                  src={p.image || FALLBACK_IMG}
                                   alt={p.name}
                                   className="card-img-top p-3"
                                   style={{ height: 200, objectFit: 'contain' }}
+                                  onError={(e) => {
+                                    e.currentTarget.src = FALLBACK_IMG;
+                                  }}
                               />
                             </Link>
                             <div className="card-body d-flex flex-column">
@@ -318,7 +309,6 @@ function ProductList() {
                 </div>
             )}
 
-            {/* ===== Phân trang ===== */}
             {totalPages > 1 && (
                 <nav className="mt-4" aria-label="Phân trang sản phẩm">
                   <ul className="pagination justify-content-center">
@@ -341,9 +331,7 @@ function ProductList() {
                           </button>
                         </li>
                     ))}
-                    <li
-                        className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}
-                    >
+                    <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
                       <button
                           className="page-link"
                           onClick={() => goToPage(currentPage + 1)}
@@ -358,13 +346,19 @@ function ProductList() {
           </section>
         </div>
 
-        {/* ===== Sản phẩm đã xem gần đây ===== */}
         {recentProducts.length > 0 && (
             <section className="mt-5 text-start">
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <h5 className="mb-0">Sản phẩm đã xem gần đây</h5>
+                <button
+                    type="button"
+                    className="btn btn-link btn-sm text-danger p-0"
+                    onClick={handleClearRecent}
+                >
+                  Xóa lịch sử
+                </button>
               </div>
-              <div className="row row-cols-4 row-cols-lg-6 g-3">
+              <div className="row row-cols-2 row-cols-sm-4 row-cols-lg-6 g-3">
                 {recentProducts.map((p) => (
                     <div className="col" key={p.id}>
                       <Link
@@ -372,10 +366,13 @@ function ProductList() {
                           className="card h-100 shadow-sm text-decoration-none text-dark"
                       >
                         <img
-                            src={p.image}
+                            src={p.image || FALLBACK_IMG}
                             alt={p.name}
                             className="card-img-top p-2"
                             style={{ height: 110, objectFit: 'contain' }}
+                            onError={(e) => {
+                              e.currentTarget.src = FALLBACK_IMG;
+                            }}
                         />
                         <div className="card-body p-2">
                           <div className="small text-truncate" title={p.name}>{p.name}</div>

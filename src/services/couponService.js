@@ -1,39 +1,21 @@
 const API_URL = 'http://localhost:3000/coupons';
-const STATIC_URL = '/data/db.json';
 
 /**
- * Lấy danh sách coupon từ json-server; nếu server chưa chạy thì dùng db.json tĩnh.
- * db.json cần có thuộc tính `coupons` là một mảng.
+ * Lấy danh sách coupon từ json-server.
  */
 export async function getCoupons() {
     try {
         const response = await fetch(API_URL);
-        if (!response.ok) throw new Error('Không thể tải coupon từ json-server');
+        if (!response.ok) throw new Error('Không thể tải coupon từ API.');
         const coupons = await response.json();
         return Array.isArray(coupons) ? coupons : [];
     } catch {
-        try {
-            const response = await fetch(STATIC_URL);
-            if (!response.ok) return [];
-            const data = await response.json();
-            return Array.isArray(data.coupons) ? data.coupons : [];
-        } catch {
-            return [];
-        }
+        return [];
     }
 }
 
 /**
  * Kiểm tra coupon và tính số tiền được giảm.
- *
- * Coupon hỗ trợ:
- * - discountType: 'percentage' (phần trăm) hoặc 'fixed' (số tiền cố định)
- * - discountValue: giá trị giảm
- * - minOrder: giá trị đơn hàng tối thiểu (tùy chọn)
- * - maxDiscount: mức giảm tối đa cho coupon phần trăm (tùy chọn)
- * - startsAt / expiresAt: thời điểm bắt đầu / hết hạn (ISO 8601, tùy chọn)
- * - active: false để tắt coupon
- * - categories / productIds: giới hạn danh mục hoặc sản phẩm (tùy chọn)
  *
  * @param {string} code Mã khách nhập
  * @param {{ coupons: Array, items?: Array, subtotal?: number, now?: Date }} options
@@ -108,7 +90,7 @@ export function validateCoupon(code, { coupons = [], items = [], subtotal, now =
     let discountAmount;
     if (coupon.discountType === 'percentage') {
         if (value > 100) return invalid('Phần trăm giảm giá không hợp lệ.');
-        discountAmount = eligibleSubtotal * value / 100;
+        discountAmount = (eligibleSubtotal * value) / 100;
         if (Number.isFinite(Number(coupon.maxDiscount)) && Number(coupon.maxDiscount) >= 0) {
             discountAmount = Math.min(discountAmount, Number(coupon.maxDiscount));
         }
@@ -118,7 +100,6 @@ export function validateCoupon(code, { coupons = [], items = [], subtotal, now =
         return invalid('Loại giảm giá không được hỗ trợ.');
     }
 
-    // Không để giá trị giảm vượt quá giá trị đơn hàng.
     discountAmount = Math.min(Math.round(discountAmount), orderSubtotal);
 
     return {

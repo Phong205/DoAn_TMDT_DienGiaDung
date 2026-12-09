@@ -1,41 +1,30 @@
-// Lấy dữ liệu sản phẩm.
-// Ưu tiên gọi json-server (npx json-server public/data/db.json --port 3000).
-// Nếu json-server chưa chạy thì đọc thẳng file tĩnh public/data/db.json.
 const API_URL = 'http://localhost:3000/products';
-const STATIC_URL = '/data/db.json';
 
 export async function getProducts() {
-  try {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error('json-server lỗi');
-    return await res.json();
-  } catch {
-    const res = await fetch(STATIC_URL);
-    const data = await res.json();
-    return data.products || [];
+  const res = await fetch(API_URL);
+  if (!res.ok) {
+    throw new Error('Không lấy được danh sách sản phẩm từ API.');
   }
+  return await res.json();
 }
 
 export async function getProductById(id) {
-  try {
-    const res = await fetch(`${API_URL}/${id}`);
-    if (!res.ok) throw new Error('json-server lỗi');
-    return await res.json();
-  } catch {
-    const products = await getProducts();
-    return products.find((p) => String(p.id) === String(id)) || null;
+  const res = await fetch(`${API_URL}/${id}`);
+  if (!res.ok) {
+    throw new Error('Không lấy được thông tin sản phẩm từ API.');
   }
+  return await res.json();
 }
 
 export const formatPrice = (n) =>
-  Number(n).toLocaleString('vi-VN') + ' ₫';
+    Number(n).toLocaleString('vi-VN') + ' ₫';
 
 // Ảnh dự phòng khi link ảnh bị lỗi
 export const FALLBACK_IMG =
-  'data:image/svg+xml;utf8,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#f1f3f5"/><text x="50%" y="50%" font-family="sans-serif" font-size="18" fill="#adb5bd" text-anchor="middle" dominant-baseline="middle">Chưa có ảnh</text></svg>'
-  );
+    'data:image/svg+xml;utf8,' +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#f1f3f5"/><text x="50%" y="50%" font-family="sans-serif" font-size="18" fill="#adb5bd" text-anchor="middle" dominant-baseline="middle">Chưa có ảnh</text></svg>'
+    );
 
 // Tên hiển thị cho các thông số kỹ thuật
 export const SPEC_LABELS = {
@@ -59,6 +48,8 @@ export const CATEGORY_LABELS = {
   'dieu-hoa': 'Điều hòa',
   'noi-chien': 'Nồi chiên không dầu',
   'quat': 'Quạt điện',
+  'may-loc-khong-khi': 'Máy lọc không khí',
+  'nha-bep': 'Lò vi sóng & Bếp từ',
 };
 
 export const PRICE_PRESETS = [
@@ -88,7 +79,7 @@ export function getRecentlyViewedIds() {
   try {
     const ids = JSON.parse(localStorage.getItem(RECENT_KEY));
     return Array.isArray(ids) ? ids : [];
-    } catch {
+  } catch {
     return [];
   }
 }
@@ -99,13 +90,15 @@ export function addRecentlyViewed(id) {
   const ids = [key, ...getRecentlyViewedIds().filter((x) => x !== key)];
   try {
     localStorage.setItem(RECENT_KEY, JSON.stringify(ids.slice(0, RECENT_LIMIT)));
-    } catch {
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
   }
 }
 
 export function clearRecentlyViewed() {
   try {
     localStorage.removeItem(RECENT_KEY);
-    } catch {
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
   }
 }
