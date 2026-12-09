@@ -1,8 +1,9 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../features/cartSlice';
-import { formatPrice, getProducts, FALLBACK_IMG } from '../services/productApi';
+import { formatPrice, FALLBACK_IMG } from '../services/productApi';
+import { useAPI } from '../hooks/useAPI';
 
 const CATEGORIES = [
     { name: 'Tủ Lạnh Inverter', icon: '🧊', code: 'tu-lanh' },
@@ -34,28 +35,10 @@ const normalizeText = (str = '') =>
 function Home() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [selectedCategory, setSelectedCategory] = useState('');
+    const { data: products, loading } = useAPI('http://localhost:3000/products', []);
     const [topPeriod, setTopPeriod] = useState('1m');
     const [addedId, setAddedId] = useState(null);
     const [quickKeyword, setQuickKeyword] = useState('');
-
-    useEffect(() => {
-        getProducts()
-            .then(setProducts)
-            .catch((err) => {
-                console.error('Lỗi khi tải sản phẩm:', err);
-            })
-            .finally(() => setLoading(false));
-    }, []);
-
-    const filteredProducts = useMemo(() => {
-        if (!selectedCategory) {
-            return products;
-        }
-        return products.filter((item) => item.category === selectedCategory);
-    }, [products, selectedCategory]);
 
     const searchSuggestions = useMemo(() => {
         const kw = normalizeText(quickKeyword.trim());
@@ -261,23 +244,12 @@ function Home() {
             </div>
 
             <section className="mb-5">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                        <h2 className="fw-bold mb-1">Danh Mục Thiết Bị Điện</h2>
-                        <p className="text-muted small mb-0">Lựa chọn các thiết bị phù hợp cho không gian sống</p>
-                    </div>
-                    {selectedCategory && (
-                        <button
-                            type="button"
-                            className="btn btn-sm btn-outline-secondary"
-                            onClick={() => setSelectedCategory('')}
-                        >
-                            Bỏ lọc danh mục
-                        </button>
-                    )}
+                <div className="mb-3">
+                    <h2 className="fw-bold mb-1">Danh Mục Thiết Bị Điện</h2>
+                    <p className="text-muted small mb-0">Lựa chọn các thiết bị phù hợp cho không gian sống</p>
                 </div>
 
-                <div className="row row-cols-2 row-cols-md-4 row-cols-lg-8 g-2 text-center">
+                <div className="row row-cols-2 row-cols-md-4 g-2 text-center">
                     {CATEGORIES.map((cat) => (
                         <div className="col" key={cat.code}>
                             <Link
@@ -344,9 +316,9 @@ function Home() {
                             topSellingProducts.map((item, index) => (
                                 <tr key={item.id}>
                                     <td>
-                                        <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
-                                            #{index + 1}
-                                        </span>
+                                            <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
+                                                #{index + 1}
+                                            </span>
                                     </td>
                                     <td>
                                         <div className="d-flex align-items-center gap-2">
@@ -387,10 +359,7 @@ function Home() {
             <section className="mb-5">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                     <h2 className="fw-bold mb-0">Sản Phẩm Nổi Bật</h2>
-                    <Link
-                        to={selectedCategory ? `/products?category=${selectedCategory}` : '/products'}
-                        className="btn btn-sm btn-outline-dark"
-                    >
+                    <Link to="/products" className="btn btn-sm btn-outline-dark">
                         Xem tất cả
                     </Link>
                 </div>
@@ -401,13 +370,13 @@ function Home() {
                             <span className="visually-hidden">Đang tải...</span>
                         </div>
                     </div>
-                ) : filteredProducts.length === 0 ? (
+                ) : products.length === 0 ? (
                     <div className="alert alert-light border text-center">
-                        Chưa có sản phẩm nào thuộc danh mục này.
+                        Chưa có sản phẩm nào.
                     </div>
                 ) : (
                     <div className="row">
-                        {filteredProducts.slice(0, 4).map((product) => (
+                        {products.slice(0, 4).map((product) => (
                             <div className="col-md-3 mb-4" key={product.id}>
                                 <div className="card h-100 shadow-sm border-0">
                                     <img
