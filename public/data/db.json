@@ -234,6 +234,361 @@
         "nuocThuongHieu": "Nhật Bản",
         "baoHanh": "12 tháng chính hãng"
       }
+    },
+    {
+      "id": 13,
+      "name": "Máy Lọc Không Khí Sharp FP-J40E-W",
+      "description": "Máy lọc không khí Sharp phù hợp phòng dưới 30 m², tích hợp công nghệ Plasmacluster Ion mật độ cao giúp diệt khuẩn, khử mùi thuốc lá và nấm mốc. Bộ lọc HEPA loại bỏ 99.97% bụi mịn PM2.5, có chế độ Haze tự động điều chỉnh tốc độ quạt và vận hành êm ái vào ban đêm.",
+      "category": "may-loc-khong-khi",
+      "price": 3690000,
+      "originalPrice": 4290000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sharp+FP-J40E-W",
+      "brand": "Sharp",
+      "rating": 4.8,
+      "specs": {
+        "loai": "Máy lọc không khí",
+        "congSuat": "23W",
+        "congNghe": "Plasmacluster Ion + Inverter",
+        "dieuKhien": "Nút nhấn điện tử",
+        "thuongHieu": "Sharp",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Máy Lọc Không Khí LG PuriCare 360 Hit",
+      "description": "Máy lọc không khí LG PuriCare 360 Hit thiết kế trụ tròn hút gió 360 độ, lọc sạch bụi siêu mịn PM1.0, khí độc và mùi hôi cho phòng tới 60 m². Trang bị cảm biến bụi thông minh kèm đèn LED báo chất lượng không khí theo thời gian thực và kết nối ứng dụng LG ThinQ.",
+      "category": "may-loc-khong-khi",
+      "price": 5490000,
+      "originalPrice": 6490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=LG+PuriCare+360",
+      "brand": "LG",
+      "rating": 4.9,
+      "specs": {
+        "loai": "Máy lọc không khí 360 độ",
+        "congSuat": "41W",
+        "congNghe": "Màng lọc Safe Plus HEPA H13",
+        "dieuKhien": "Cảm ứng, điều khiển qua app",
+        "thuongHieu": "LG",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Lò Vi Sóng Có Nướng Electrolux 23 Lít",
+      "description": "Lò vi sóng kết hợp nướng Electrolux dung tích 23 lít, công suất vi sóng 800W và nướng 1000W. Khoang lò phủ chống dính dễ vệ sinh, có 5 mức công suất, chức năng rã đông nhanh theo trọng lượng, hẹn giờ tối đa 95 phút và khóa bảng điều khiển an toàn cho trẻ em.",
+      "category": "nha-bep",
+      "price": 2590000,
+      "originalPrice": 2990000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Electrolux+23L",
+      "brand": "Electrolux",
+      "rating": 4.6,
+      "specs": {
+        "loai": "Lò vi sóng có nướng",
+        "dungTich": "23 Lít",
+        "congSuat": "800W - 1000W",
+        "dieuKhien": "Nút nhấn điện tử + nút vặn",
+        "thuongHieu": "Electrolux",
+        "nuocThuongHieu": "Thụy Điển",
+        "baoHanh": "24 tháng chính hãng"
+      }
+    },
+    {
+      "id": 16,
+      "name": "Bếp Từ Đôi Sunhouse Mama SHB9101",
+      "description": "Bếp từ đôi lắp âm Sunhouse Mama tổng công suất 3600W, mặt kính chịu lực chịu nhiệt cao cấp dễ lau chùi. Bếp có 2 vùng nấu độc lập, bảng điều khiển cảm ứng trượt riêng biệt, chế độ nấu nhanh Booster, hẹn giờ nấu và tự ngắt khi quá nhiệt hoặc không có nồi.",
+      "category": "nha-bep",
+      "price": 4290000,
+      "originalPrice": 5190000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sunhouse+SHB9101",
+      "brand": "Sunhouse",
+      "rating": 4.5,
+      "specs": {
+        "loai": "Bếp từ đôi lắp âm",
+        "congSuat": "3600W",
+        "dieuKhien": "Cảm ứng trượt",
+        "thuongHieu": "Sunhouse",
+        "nuocThuongHieu": "Việt Nam",
+        "baoHanh": "36 tháng chính hãng"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Tủ Lạnh Samsung Inverter 382 Lít",
+      "description": "Tủ lạnh Samsung 2 cánh dung tích 382 lít, công nghệ Digital Inverter vận hành êm ái và bền bỉ. Ngăn đông mềm linh hoạt Optimal Fresh+ với 4 chế độ làm lạnh, hệ thống lọc than hoạt tính khử mùi hiệu quả và công nghệ SpaceMax mở rộng không gian lưu trữ bên trong.",
+      "category": "tu-lanh",
+      "price": 11890000,
+      "originalPrice": 13990000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Samsung+382L",
+      "brand": "Samsung",
+      "rating": 4.8,
+      "specs": {
+        "loai": "Tủ lạnh ngăn đá trên",
+        "dungTich": "382 Lít",
+        "congSuat": "115W",
+        "congNghe": "Digital Inverter",
+        "thuongHieu": "Samsung",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "24 tháng chính hãng"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Máy Giặt LG AI DD Inverter 10 Kg",
+      "description": "Máy giặt cửa trước LG 10 kg sử dụng động cơ truyền động trực tiếp kết hợp trí tuệ nhân tạo AI DD nhận diện chất liệu vải để bảo vệ sợi vải tốt hơn. Hỗ trợ giặt hơi nước Steam diệt khuẩn 99.9%, công nghệ giặt nhanh TurboWash và điều khiển từ xa qua ứng dụng LG ThinQ.",
+      "category": "may-giat",
+      "price": 9490000,
+      "originalPrice": 11490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=LG+AI+DD+10Kg",
+      "brand": "LG",
+      "rating": 4.9,
+      "specs": {
+        "loai": "Máy giặt cửa trước",
+        "dungTich": "10 Kg",
+        "congSuat": "550W",
+        "congNghe": "AI DD + Inverter",
+        "thuongHieu": "LG",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "24 tháng chính hãng"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Điều Hòa Daikin Inverter 1 HP",
+      "description": "Điều hòa Daikin Inverter 1 HP thiết kế luồng gió Coanda thổi hướng lên trần tránh phả trực tiếp vào người. Tích hợp phin lọc Enzyme Blue khử mùi và lọc bụi mịn PM2.5, chức năng chống ẩm mốc tự vệ sinh dàn lạnh và dàn nóng xử lý chống ăn mòn bền bỉ.",
+      "category": "dieu-hoa",
+      "price": 10990000,
+      "originalPrice": 12490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Daikin+Inverter+1HP",
+      "brand": "Daikin",
+      "rating": 4.8,
+      "specs": {
+        "loai": "Điều hòa 1 chiều",
+        "congSuat": "1 HP (9.200 BTU)",
+        "congNghe": "Inverter + Luồng gió Coanda",
+        "thuongHieu": "Daikin",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Quạt Điều Hòa Sunhouse SHD7727",
+      "description": "Quạt điều hòa làm mát bằng hơi nước Sunhouse bình chứa 40 lít, công suất 150W phù hợp không gian mở 25–30 m². Máy có 3 tốc độ gió, đảo gió 4 chiều tự động, đi kèm 2 hộp đá khô tăng hiệu quả làm mát, bảng điều khiển cảm ứng và remote tiện lợi.",
+      "category": "quat",
+      "price": 2890000,
+      "originalPrice": 3490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sunhouse+SHD7727",
+      "brand": "Sunhouse",
+      "rating": 4.4,
+      "specs": {
+        "loai": "Quạt điều hòa hơi nước",
+        "dungTich": "40 Lít",
+        "congSuat": "150W",
+        "dieuKhien": "Cảm ứng + Remote",
+        "thuongHieu": "Sunhouse",
+        "nuocThuongHieu": "Việt Nam",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 21,
+      "name": "Tủ Lạnh LG Inverter 374 Lít",
+      "description": "Tủ lạnh LG ngăn đá trên dung tích 374 lít, công nghệ Smart Inverter vận hành êm và tiết kiệm điện. Hệ thống DoorCooling+ làm lạnh từ cánh cửa giúp thực phẩm ở khay cửa luôn mát đều, đi kèm ngăn bảo quản rau củ cân bằng ẩm và bộ lọc khử mùi than hoạt tính.",
+      "category": "tu-lanh",
+      "price": 10990000,
+      "originalPrice": 12990000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=LG+Inverter+374L",
+      "brand": "LG",
+      "rating": 4.7,
+      "specs": {
+        "loai": "Tủ lạnh ngăn đá trên",
+        "dungTich": "374 Lít",
+        "congSuat": "110W",
+        "congNghe": "Smart Inverter + DoorCooling+",
+        "thuongHieu": "LG",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "24 tháng chính hãng"
+      }
+    },
+    {
+      "id": 22,
+      "name": "Máy Giặt Electrolux UltimateCare 9 Kg",
+      "description": "Máy giặt cửa trước Electrolux 9 kg tích hợp công nghệ EcoInverter tiết kiệm điện nước. Tính năng HygienicCare phun hơi nước ở 40°C giúp loại bỏ vi khuẩn và tác nhân gây dị ứng, chế độ giặt nhanh 15 phút tiện lợi cho đồ ít bẩn.",
+      "category": "may-giat",
+      "price": 8790000,
+      "originalPrice": 10490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Electrolux+9Kg",
+      "brand": "Electrolux",
+      "rating": 4.8,
+      "specs": {
+        "loai": "Máy giặt cửa trước",
+        "dungTich": "9 Kg",
+        "congSuat": "520W",
+        "congNghe": "EcoInverter + HygienicCare",
+        "thuongHieu": "Electrolux",
+        "nuocThuongHieu": "Thụy Điển",
+        "baoHanh": "24 tháng chính hãng"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Điều Hòa Sharp Inverter 1.5 HP",
+      "description": "Điều hòa Sharp Inverter 1.5 HP phù hợp phòng 15–20 m², trang bị công nghệ J-Tech Inverter kết hợp chế độ Eco giúp giảm điện năng tiêu thụ. Chế độ Super Jet làm lạnh nhanh tức thì và lưới lọc bụi polypropylene dễ tháo rửa.",
+      "category": "dieu-hoa",
+      "price": 9890000,
+      "originalPrice": 11490000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sharp+Inverter+1.5HP",
+      "brand": "Sharp",
+      "rating": 4.5,
+      "specs": {
+        "loai": "Điều hòa 1 chiều",
+        "congSuat": "1.5 HP (12.000 BTU)",
+        "congNghe": "J-Tech Inverter",
+        "thuongHieu": "Sharp",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Nồi Cơm Điện Tử Sharp 1.8 Lít",
+      "description": "Nồi cơm điện tử Sharp dung tích 1.8 lít phù hợp gia đình 4–6 người. Công nghệ nhiệt 3D giúp cơm chín đều, không bị nhão, tích hợp sẵn 10 chế độ nấu tự động như cơm trắng, gạo lứt, cháo, làm bánh và hẹn giờ nấu lên đến 24 tiếng.",
+      "category": "noi-com",
+      "price": 1690000,
+      "originalPrice": 1990000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sharp+1.8L",
+      "brand": "Sharp",
+      "rating": 4.6,
+      "specs": {
+        "loai": "Nồi cơm điện tử",
+        "dungTich": "1.8 Lít",
+        "congSuat": "790W",
+        "dieuKhien": "Nút nhấn điện tử, màn hình LED",
+        "thuongHieu": "Sharp",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Nồi Chiên Không Dầu LocknLock 5.2 Lít",
+      "description": "Nồi chiên không dầu LocknLock dung tích lớn 5.2 lít có thể quay nguyên con gà. Công suất 1800W giúp làm chín nhanh và giòn đều, bảng điều khiển cảm ứng hiện đại với 7 thực đơn cài sẵn và giỏ chiên phủ chống dính dễ vệ sinh.",
+      "category": "noi-chien",
+      "price": 2190000,
+      "originalPrice": 2790000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=LocknLock+5.2L",
+      "brand": "LocknLock",
+      "rating": 4.7,
+      "specs": {
+        "loai": "Nồi chiên không dầu điện tử",
+        "dungTich": "5.2 Lít",
+        "congSuat": "1800W",
+        "dieuKhien": "Cảm ứng",
+        "thuongHieu": "LocknLock",
+        "nuocThuongHieu": "Hàn Quốc",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Nồi Chiên Không Dầu Sunhouse 6 Lít",
+      "description": "Nồi chiên không dầu Sunhouse dung tích 6 lít, công nghệ Rapid Air giảm đến 80% lượng dầu mỡ. Thiết kế núm vặn cơ bền bỉ dễ thao tác cho người lớn tuổi, có khay hứng dầu tách rời và tự động ngắt khi quá nhiệt.",
+      "category": "noi-chien",
+      "price": 1490000,
+      "originalPrice": 1890000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sunhouse+6L",
+      "brand": "Sunhouse",
+      "rating": 4.4,
+      "specs": {
+        "loai": "Nồi chiên không dầu cơ",
+        "dungTich": "6 Lít",
+        "congSuat": "1750W",
+        "dieuKhien": "Núm vặn cơ",
+        "thuongHieu": "Sunhouse",
+        "nuocThuongHieu": "Việt Nam",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Quạt Đứng Mitsubishi LV16-RA",
+      "description": "Quạt đứng Mitsubishi động cơ bạc đạn bền bỉ, vận hành êm ái và ít nóng. Trang bị 3 tốc độ gió, chế độ gió tự nhiên, hẹn giờ tắt lên đến 8 tiếng và điều khiển từ xa tiện lợi.",
+      "category": "quat",
+      "price": 1850000,
+      "originalPrice": 2150000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Mitsubishi+LV16",
+      "brand": "Mitsubishi",
+      "rating": 4.8,
+      "specs": {
+        "loai": "Quạt đứng",
+        "congSuat": "48W",
+        "dieuKhien": "Nút nhấn + Remote",
+        "thuongHieu": "Mitsubishi",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 28,
+      "name": "Máy Lọc Không Khí Daikin MC30VVM-A",
+      "description": "Máy lọc không khí Daikin dùng cho phòng khoảng 21 m², sử dụng phin lọc HEPA tĩnh điện có tuổi thọ cao kết hợp hệ thống hút gió 3 hướng giúp lọc nhanh bụi mịn PM2.5 và phấn hoa. Có chế độ Haze và tự khởi động lại khi mất điện.",
+      "category": "may-loc-khong-khi",
+      "price": 3290000,
+      "originalPrice": 3890000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Daikin+MC30VVM",
+      "brand": "Daikin",
+      "rating": 4.7,
+      "specs": {
+        "loai": "Máy lọc không khí",
+        "congSuat": "16W",
+        "congNghe": "Phin lọc HEPA tĩnh điện",
+        "dieuKhien": "Nút nhấn điện tử",
+        "thuongHieu": "Daikin",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Lò Vi Sóng Sharp 20 Lít R-205VN",
+      "description": "Lò vi sóng cơ Sharp dung tích 20 lít nhỏ gọn, công suất 800W đáp ứng tốt nhu cầu hâm nóng, nấu và rã đông nhanh. Bảng điều khiển nút vặn tiếng Việt dễ sử dụng, khoang lò tráng men sáng bóng dễ lau chùi.",
+      "category": "nha-bep",
+      "price": 1590000,
+      "originalPrice": 1890000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Sharp+R-205VN",
+      "brand": "Sharp",
+      "rating": 4.6,
+      "specs": {
+        "loai": "Lò vi sóng không nướng",
+        "dungTich": "20 Lít",
+        "congSuat": "800W",
+        "dieuKhien": "Nút vặn cơ",
+        "thuongHieu": "Sharp",
+        "nuocThuongHieu": "Nhật Bản",
+        "baoHanh": "12 tháng chính hãng"
+      }
+    },
+    {
+      "id": 30,
+      "name": "Bếp Từ Đơn Philips HD4921",
+      "description": "Bếp từ đơn Philips công suất 2100W gia nhiệt nhanh, mặt kính Ceramic chịu nhiệt tốt. Tích hợp 5 chế độ nấu cài sẵn (lẩu, chiên, hấp, súp, đun nước), hẹn giờ nấu và tự động tắt khi không có nồi.",
+      "category": "nha-bep",
+      "price": 1390000,
+      "originalPrice": 1690000,
+      "image": "https://placehold.co/400x400/f8f9fa/212529?text=Philips+HD4921",
+      "brand": "Philips",
+      "rating": 4.7,
+      "specs": {
+        "loai": "Bếp từ đơn",
+        "congSuat": "2100W",
+        "dieuKhien": "Nút nhấn điện tử",
+        "thuongHieu": "Philips",
+        "nuocThuongHieu": "Hà Lan",
+        "baoHanh": "24 tháng chính hãng"
+      }
     }
   ],
   "coupons": [
