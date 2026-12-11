@@ -10,7 +10,15 @@ const emptyForm = { fullName: '', phone: '', address: '', note: '' };
 function Checkout() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    // Giỏ hàng + số tiền sau khi trừ mã giảm giá (cùng cách tính với trang Giỏ hàng)
+
+    const currentUser = (() => {
+        try {
+            return JSON.parse(localStorage.getItem('currentUser'));
+        } catch {
+            return null;
+        }
+    })();
+
     const {
         items,
         totalQuantity,
@@ -23,13 +31,28 @@ function Checkout() {
         finalAmount,
     } = useCartPricing();
 
-    const [form, setForm] = useState(emptyForm);
+    const [form, setForm] = useState({
+        ...emptyForm,
+        fullName: currentUser?.name || '',
+    });
     const [error, setError] = useState('');
-    // Cờ này ngăn trang tự quay về /cart ngay sau khi clearCart() làm giỏ rỗng
     const [submitted, setSubmitted] = useState(false);
-    // Đang xử lý đặt hàng: khóa nút để không tạo trùng đơn khi bấm đúp
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const submittingRef = useRef(false); // chặn ngay lập tức, không chờ React vẽ lại
+    const submittingRef = useRef(false);
+
+    // Chưa đăng nhập thì chuyển về trang Đăng nhập
+    if (!currentUser) {
+        return (
+            <Navigate
+                to="/login"
+                state={{
+                    from: '/checkout',
+                    message: 'Vui lòng đăng nhập để tiến hành đặt hàng.',
+                }}
+                replace
+            />
+        );
+    }
 
     // Giỏ trống mà chưa đặt hàng thì quay về giỏ hàng
     if (items.length === 0 && !submitted) {
@@ -42,7 +65,7 @@ function Checkout() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (submittingRef.current) return; // đã bấm rồi thì bỏ qua
+        if (submittingRef.current) return;
 
         const customer = {
             fullName: form.fullName.trim(),
@@ -62,6 +85,7 @@ function Checkout() {
 
         const order = {
             id: Date.now(),
+            userEmail: currentUser.email,
             createdAt: new Date().toISOString(),
             customer,
             items,
@@ -77,7 +101,6 @@ function Checkout() {
         submittingRef.current = true;
         setIsSubmitting(true);
 
-        // Lưu đơn hàng vào localStorage; thất bại thì báo lỗi và KHÔNG xóa giỏ
         let saved;
         try {
             const oldOrders = JSON.parse(localStorage.getItem('orders'));
@@ -86,11 +109,10 @@ function Checkout() {
             saved = true;
         } catch {
             try {
-                // Dữ liệu cũ hỏng: lưu lại chỉ riêng đơn mới
                 localStorage.setItem('orders', JSON.stringify([order]));
                 saved = true;
             } catch {
-                saved = false; // trình duyệt không cho ghi (đầy bộ nhớ, chế độ riêng tư...)
+                saved = false;
             }
         }
 
@@ -102,7 +124,7 @@ function Checkout() {
         }
 
         setSubmitted(true);
-        dispatch(clearCart()); // Xóa sạch giỏ hàng sau khi đặt thành công
+        dispatch(clearCart());
         navigate('/checkout/success', { state: { orderId: order.id } });
     };
 
@@ -111,7 +133,6 @@ function Checkout() {
             <h2 className="fw-bold mb-4">Thanh toán</h2>
 
             <div className="row g-4">
-                {/* Form giao hàng */}
                 <div className="col-lg-7">
                     <form className="card shadow-sm" onSubmit={handleSubmit} noValidate>
                         <div className="card-body">
@@ -179,7 +200,6 @@ function Checkout() {
                         </div>
                     </form>
                 </div>
-
 
                 <div className="col-lg-5">
                     <div className="card shadow-sm">

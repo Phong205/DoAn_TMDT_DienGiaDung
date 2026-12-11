@@ -1,11 +1,15 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const redirectTo = location.state?.from || '/';
+    const notice = location.state?.message || '';
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -25,7 +29,7 @@ function Login() {
             }
 
             localStorage.setItem('currentUser', JSON.stringify(foundUser));
-            navigate('/');
+            navigate(redirectTo, { replace: true });
         } catch {
             setError('Đã có lỗi xảy ra khi xử lý đăng nhập.');
         }
@@ -37,6 +41,9 @@ function Login() {
                 <div className="col-md-5">
                     <div className="card shadow-sm border-0 p-4">
                         <h2 className="text-center fw-bold mb-4">Đăng Nhập</h2>
+                        {notice && !error && (
+                            <div className="alert alert-warning py-2">{notice}</div>
+                        )}
                         {error && <div className="alert alert-danger py-2">{error}</div>}
                         <form onSubmit={handleLogin}>
                             <div className="mb-3">
