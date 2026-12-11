@@ -10,6 +10,14 @@ const emptyForm = { fullName: '', phone: '', address: '', note: '' };
 function Checkout() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    const currentUser = (() => {
+        try {
+            return JSON.parse(localStorage.getItem('currentUser'));
+        } catch {
+            return null;
+        }
+    })();
     // Giỏ hàng + số tiền sau khi trừ mã giảm giá (cùng cách tính với trang Giỏ hàng)
     const {
         items,
@@ -23,13 +31,30 @@ function Checkout() {
         finalAmount,
     } = useCartPricing();
 
-    const [form, setForm] = useState(emptyForm);
+    const [form, setForm] = useState({
+        ...emptyForm,
+        fullName: currentUser?.name || '',
+    });
     const [error, setError] = useState('');
     // Cờ này ngăn trang tự quay về /cart ngay sau khi clearCart() làm giỏ rỗng
     const [submitted, setSubmitted] = useState(false);
     // Đang xử lý đặt hàng: khóa nút để không tạo trùng đơn khi bấm đúp
     const [isSubmitting, setIsSubmitting] = useState(false);
     const submittingRef = useRef(false); // chặn ngay lập tức, không chờ React vẽ lại
+
+    // Chưa đăng nhập thì chuyển về trang Đăng nhập
+    if (!currentUser) {
+        return (
+            <Navigate
+                to="/login"
+                state={{
+                    from: '/checkout',
+                    message: 'Vui lòng đăng nhập để tiến hành đặt hàng.',
+                }}
+                replace
+            />
+        );
+    }
 
     // Giỏ trống mà chưa đặt hàng thì quay về giỏ hàng
     if (items.length === 0 && !submitted) {
@@ -62,14 +87,15 @@ function Checkout() {
 
         const order = {
             id: Date.now(),
+            userEmail: currentUser.email,
             createdAt: new Date().toISOString(),
             customer,
             items,
             totalQuantity,
-            subtotal,
+            subtotal, // tạm tính trước giảm giá
             couponCode: couponValid ? couponCode : null,
             discountAmount,
-            totalAmount: finalAmount,
+            totalAmount: finalAmount, // số tiền khách phải trả
             paymentMethod: 'COD',
             status: 'Chờ xác nhận',
         };
@@ -113,7 +139,7 @@ function Checkout() {
             <div className="row g-4">
                 {/* Form giao hàng */}
                 <div className="col-lg-7">
-                    <form className="card shadow-sm" onSubmit={handleSubmit} noValidate>
+                    <form id="checkout-form" className="card shadow-sm" onSubmit={handleSubmit} noValidate>
                         <div className="card-body">
                             <h5 className="fw-bold mb-3">Thông tin giao hàng</h5>
 
@@ -169,18 +195,11 @@ function Checkout() {
                             <p className="text-muted small">
                                 Phương thức thanh toán: <strong>COD (thanh toán khi nhận hàng)</strong>
                             </p>
-                            <button
-                                type="submit"
-                                className="btn btn-warning fw-bold text-dark"
-                                disabled={isSubmitting || (Boolean(couponCode) && !couponsLoaded)}
-                            >
-                                {isSubmitting ? 'Đang xử lý...' : 'Đặt hàng'}
-                            </button>
                         </div>
                     </form>
                 </div>
 
-
+                {/* Tóm tắt đơn */}
                 <div className="col-lg-5">
                     <div className="card shadow-sm">
                         <div className="card-body">
@@ -216,7 +235,15 @@ function Checkout() {
                                 <span>Tổng cộng</span>
                                 <span className="text-danger">{formatPrice(finalAmount)}</span>
                             </div>
-                            <Link to="/cart" className="btn btn-link px-0">
+                            <button
+                                type="submit"
+                                form="checkout-form"
+                                className="btn btn-warning w-100 fw-bold text-dark mt-3"
+                                disabled={isSubmitting || (Boolean(couponCode) && !couponsLoaded)}
+                            >
+                                {isSubmitting ? 'Đang xử lý...' : 'Đặt hàng'}
+                            </button>
+                            <Link to="/cart" className="btn btn-outline-secondary w-100 mt-2">
                                 Quay lại giỏ hàng
                             </Link>
                         </div>

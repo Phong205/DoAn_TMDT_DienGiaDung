@@ -11,6 +11,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import NotFound from './pages/NotFound';
 import Footer from "./components/Footer.jsx";
+import Profile from './pages/Profile';
 
 function ScrollToTop() {
     const { pathname, search } = useLocation();
@@ -42,6 +43,7 @@ function App() {
                         <Route path="/checkout" element={<Checkout />} />
                         <Route path="/checkout/success" element={<OrderSuccess />} />
                         <Route path="*" element={<NotFound />} />
+                        <Route path="/profile" element={<Profile />} />
                     </Routes>
                 </main>
                 <Footer/>

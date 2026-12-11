@@ -79,7 +79,9 @@ function Footer() {
                             <span className="badge bg-light text-dark px-2 py-1">Google Pay</span>
                         </div>
 
-                        <h6 className="fw-bold text-uppercase mb-2">Chứng nhận<span>(Mang tính chất tham khảo)</span></h6>
+                        <h6 className="fw-bold text-uppercase mb-2">
+                            Chứng nhận <span className="fw-normal text-secondary small">(Mang tính chất tham khảo)</span>
+                        </h6>
                         <div className="d-flex flex-wrap gap-2">
                             <span className="badge border border-light text-light px-2 py-1">DMCA Protected</span>
                             <span className="badge bg-success px-2 py-1">Đã thông báo Bộ Công Thương</span>
