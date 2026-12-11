@@ -1,16 +1,21 @@
-# React + Vite
+# GiaDungPro - Website Thương Mại Điện Tử Điện Gia Dụng
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ứng dụng web bán thiết bị điện gia dụng xây dựng bằng React, Vite, Redux Toolkit, React Router và Bootstrap 5.
 
-Currently, two official plugins are available:
+## Tính năng chính
+- **Trang chủ:** Tìm kiếm nhanh có gợi ý không dấu, banner khuyến mãi, danh mục sản phẩm, bảng xếp hạng bán chạy.
+- **Danh sách & Chi tiết sản phẩm:** Lọc theo danh mục, thương hiệu, khoảng giá (preset + thanh kéo 2 đầu), sắp xếp, phân trang, sản phẩm liên quan và lịch sử đã xem.
+- **Giỏ hàng & Thanh toán:** Thêm/xóa/cập nhật số lượng, áp dụng mã giảm giá (`GIAM10`, `GIAM200K`, `BEP15`), đặt hàng COD (bắt buộc đăng nhập).
+- **Tài khoản:** Đăng ký, đăng nhập, xem hồ sơ cá nhân, lịch sử đơn hàng theo từng tài khoản và hủy đơn hàng.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Hướng dẫn cài đặt và chạy dự án
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Cài đặt thư viện:**
+   ```bash
+   npm install
+2. **Chạy Fake API:**
+   ```bash
+   npm run server 
+3. **Chạy giao diện:**
+   ```bash
+   npm run dev

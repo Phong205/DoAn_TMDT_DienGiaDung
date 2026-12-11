@@ -25,11 +25,10 @@ function PriceRangeFilter({ max, step = 100000, value, onChange }) {
 
   const togglePreset = (preset) => {
     const next = presets.includes(preset)
-      ? presets.filter((p) => p !== preset)
-      : [...presets, preset];
+        ? presets.filter((p) => p !== preset)
+        : [...presets, preset];
     onChange(next.length ? { presets: next } : null);
   };
-
 
   const applyCustom = (min, max2) => {
     const a = Math.max(0, Math.min(min, max2));
@@ -54,9 +53,9 @@ function PriceRangeFilter({ max, step = 100000, value, onChange }) {
     type: 'text',
     inputMode: 'numeric',
     value:
-      typing && typing.field === field
-        ? typing.text
-        : `${formatNumber(current)}đ`,
+        typing && typing.field === field
+            ? typing.text
+            : `${formatNumber(current)}đ`,
     onFocus: (e) => e.target.select(),
     onChange: (e) => {
       const n = parseNumber(e.target.value);
@@ -69,90 +68,89 @@ function PriceRangeFilter({ max, step = 100000, value, onChange }) {
   });
 
   // Vị trí đoạn màu trên thanh kéo (%)
-  const leftPct = (low / max) * 100;
-  const rightPct = 100 - (high / max) * 100;
+  const leftPct = max > 0 ? (low / max) * 100 : 0;
+  const rightPct = max > 0 ? 100 - (high / max) * 100 : 0;
 
   return (
-    <div className="prf">
-      <button
-        type="button"
-        className="prf-header"
-        onClick={() => setExpanded((x) => !x)}
-        aria-expanded={expanded}
-      >
-        <span>Mức giá</span>
-        <span className={`prf-chevron ${expanded ? '' : 'is-collapsed'}`} aria-hidden="true" />
-      </button>
+      <div className="prf">
+        <button
+            type="button"
+            className="prf-header"
+            onClick={() => setExpanded((x) => !x)}
+            aria-expanded={expanded}
+        >
+          <span>Mức giá</span>
+          <span className={`prf-chevron ${expanded ? '' : 'is-collapsed'}`} aria-hidden="true" />
+        </button>
 
-      {expanded && (
-        <div className="prf-body">
-          <div className="form-check">
-            <input
-              className="form-check-input"
-              type="checkbox"
-              id="price-all"
-              checked={isAll}
-              onChange={selectAll}
-            />
-            <label className="form-check-label" htmlFor="price-all">
-              Tất cả
-            </label>
-          </div>
-          {PRICE_PRESETS.map((r) => (
-            <div className="form-check" key={r.value}>
-              <input
-                className="form-check-input"
-                type="checkbox"
-                id={`price-${r.value}`}
-                checked={presets.includes(r.value)}
-                onChange={() => togglePreset(r.value)}
-              />
-              <label className="form-check-label" htmlFor={`price-${r.value}`}>
-                {r.label}
-              </label>
+        {expanded && (
+            <div className="prf-body">
+              <div className="form-check">
+                <input
+                    className="form-check-input"
+                    type="checkbox"
+                    id="price-all"
+                    checked={isAll}
+                    onChange={selectAll}
+                />
+                <label className="form-check-label" htmlFor="price-all">
+                  Tất cả
+                </label>
+              </div>
+              {PRICE_PRESETS.map((r) => (
+                  <div className="form-check" key={r.value}>
+                    <input
+                        className="form-check-input"
+                        type="checkbox"
+                        id={`price-${r.value}`}
+                        checked={presets.includes(r.value)}
+                        onChange={() => togglePreset(r.value)}
+                    />
+                    <label className="form-check-label" htmlFor={`price-${r.value}`}>
+                      {r.label}
+                    </label>
+                  </div>
+              ))}
+
+              <p className="prf-custom-title">Hoặc chọn mức giá phù hợp với bạn:</p>
+
+              <div className="prf-inputs">
+                <input className="prf-input" aria-label="Giá thấp nhất" {...inputProps('min', low)} />
+                <span className="prf-dash">~</span>
+                <input className="prf-input" aria-label="Giá cao nhất" {...inputProps('max', high)} />
+              </div>
+
+              <div className="prf-slider">
+                <div className="prf-track">
+                  <div
+                      className="prf-range"
+                      style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
+                  />
+                </div>
+                <input
+                    type="range"
+                    min={0}
+                    max={max}
+                    step={step}
+                    value={low}
+                    onChange={onSlideMin}
+                    aria-label="Kéo chọn giá thấp nhất"
+                    style={{ zIndex: low > max - step * 2 ? 5 : 3 }}
+                />
+                <input
+                    type="range"
+                    min={0}
+                    max={max}
+                    step={step}
+                    value={high}
+                    onChange={onSlideMax}
+                    aria-label="Kéo chọn giá cao nhất"
+                    style={{ zIndex: 4 }}
+                />
+              </div>
             </div>
-          ))}
-
-          <p className="prf-custom-title">Hoặc chọn mức giá phù hợp với bạn:</p>
-
-          <div className="prf-inputs">
-            <input className="prf-input" aria-label="Giá thấp nhất" {...inputProps('min', low)} />
-            <span className="prf-dash">~</span>
-            <input className="prf-input" aria-label="Giá cao nhất" {...inputProps('max', high)} />
-          </div>
-
-          <div className="prf-slider">
-            <div className="prf-track">
-              <div
-                className="prf-range"
-                style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
-              />
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={max}
-              step={step}
-              value={low}
-              onChange={onSlideMin}
-              aria-label="Kéo chọn giá thấp nhất"
-
-              style={{ zIndex: low > max - step * 2 ? 5 : 3 }}
-            />
-            <input
-              type="range"
-              min={0}
-              max={max}
-              step={step}
-              value={high}
-              onChange={onSlideMax}
-              aria-label="Kéo chọn giá cao nhất"
-              style={{ zIndex: 4 }}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
   );
 }
 

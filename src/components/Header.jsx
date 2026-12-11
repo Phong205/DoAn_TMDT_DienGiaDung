@@ -72,6 +72,12 @@ function Header() {
                                     </button>
                                     <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                                         <li>
+                                            <Link className="dropdown-item" to="/profile">
+                                                Hồ sơ &amp; Đơn hàng
+                                            </Link>
+                                        </li>
+                                        <li><hr className="dropdown-divider" /></li>
+                                        <li>
                                             <button className="dropdown-item text-danger" onClick={handleLogout}>
                                                 Đăng xuất
                                             </button>
