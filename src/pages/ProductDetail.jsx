@@ -18,7 +18,7 @@ function ProductDetail() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const { data: product, loading } = useAPI(`http://localhost:3000/products/${id}`, null);
+  const { data: product, loading, error } = useAPI(`http://localhost:3000/products/${id}`, null);
   const { data: allProducts } = useAPI('http://localhost:3000/products', []);
 
   const [qtyState, setQtyState] = useState({ id, qty: 1 });
@@ -41,6 +41,17 @@ function ProductDetail() {
     return (
         <div className="container text-center py-5">
           <div className="spinner-border text-primary" role="status" />
+        </div>
+    );
+  }
+
+  if (error) {
+    return (
+        <div className="container py-4">
+          <div className="alert alert-danger">{error}</div>
+          <Link to="/products" className="btn btn-primary mt-2">
+            Quay lại danh sách
+          </Link>
         </div>
     );
   }
@@ -95,7 +106,7 @@ function ProductDetail() {
 
   const COMMITMENTS = [
     'Hàng chính hãng, mới 100%',
-    'Bảo hành 12 tháng tại hãng',
+    `Bảo hành ${product.specs?.baoHanh || 'chính hãng theo quy định'}`,
     'Giao hàng tận nơi, kiểm tra trước khi nhận',
     'Đổi trả trong 7 ngày nếu có lỗi từ nhà sản xuất',
   ];
@@ -126,8 +137,8 @@ function ProductDetail() {
           <span className="text-warning small">★ {product.rating ?? '—'}</span>
           <span className="text-muted small">|</span>
           <span className="small">
-                    Thương hiệu: <strong>{product.brand}</strong>
-                </span>
+            Thương hiệu: <strong>{product.brand}</strong>
+          </span>
           <span className="badge text-bg-light border">{categoryLabel}</span>
           <button
               type="button"
@@ -159,8 +170,8 @@ function ProductDetail() {
               >
                 {discount > 0 && (
                     <span className="badge bg-danger position-absolute top-0 start-0 m-3">
-                                    -{discount}%
-                                </span>
+                      -{discount}%
+                    </span>
                 )}
                 <img
                     src={product.image || FALLBACK_IMG}
@@ -256,9 +267,9 @@ function ProductDetail() {
                   </div>
                   {discount > 0 && (
                       <div className="small">
-                                        <span className="text-muted text-decoration-line-through me-2">
-                                            {formatPrice(product.originalPrice)}
-                                        </span>
+                        <span className="text-muted text-decoration-line-through me-2">
+                          {formatPrice(product.originalPrice)}
+                        </span>
                         <span className="text-danger fw-semibold">-{discount}%</span>
                       </div>
                   )}
@@ -357,4 +368,4 @@ function ProductDetail() {
   );
 }
 
-export default ProductDetail;
+export default ProductDetail;

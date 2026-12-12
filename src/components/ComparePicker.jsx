@@ -5,7 +5,7 @@ const normalize = (str = '') =>
     str
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd');
 
 // Popup tìm và chọn sản phẩm để thêm vào so sánh
