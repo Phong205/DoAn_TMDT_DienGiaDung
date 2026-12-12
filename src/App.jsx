@@ -11,7 +11,7 @@ import OrderSuccess from './pages/OrderSuccess';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import NotFound from './pages/NotFound';
-import Footer from "./components/Footer.jsx";
+import Footer from './components/Footer.jsx';
 import Profile from './pages/Profile';
 
 function ScrollToTop() {
@@ -27,25 +27,25 @@ function ScrollToTop() {
 function App() {
     return (
         <Router>
-            <ScrollToTop />
+            <ScrollToTop/>
             <div className="d-flex flex-column min-vh-100 bg-light">
                 {/* Thanh điều hướng chung cho toàn website */}
-                <Header />
+                <Header/>
 
                 {/* Khu vực chứa nội dung thay đổi theo đường dẫn URL */}
                 <main className="flex-fill">
                     <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/login" element={<Login />} />
-                        <Route path="/register" element={<Register />} />
-                        <Route path="/products" element={<ProductList />} />
-                        <Route path="/product/:id" element={<ProductDetail />} />
-                        <Route path="/compare" element={<Compare />} />
-                        <Route path="/cart" element={<Cart />} />
-                        <Route path="/checkout" element={<Checkout />} />
-                        <Route path="/checkout/success" element={<OrderSuccess />} />
-                        <Route path="*" element={<NotFound />} />
-                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/" element={<Home/>} />
+                        <Route path="/login" element={<Login/>} />
+                        <Route path="/register" element={<Register/>} />
+                        <Route path="/products" element={<ProductList/>} />
+                        <Route path="/product/:id" element={<ProductDetail/>} />
+                        <Route path="/compare" element={<Compare/>} />
+                        <Route path="/cart" element={<Cart/>} />
+                        <Route path="/checkout" element={<Checkout/>} />
+                        <Route path="/checkout/success" element={<OrderSuccess/>} />
+                        <Route path="/profile" element={<Profile/>} />
+                        <Route path="*" element={<NotFound/>} />
                     </Routes>
                 </main>
                 <Footer/>

@@ -35,7 +35,7 @@ const normalizeText = (str = '') =>
 function Home() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { data: products, loading } = useAPI('http://localhost:3000/products', []);
+    const { data: products, loading, error } = useAPI('http://localhost:3000/products', []);
     const [topPeriod, setTopPeriod] = useState('1m');
     const [addedId, setAddedId] = useState(null);
     const [quickKeyword, setQuickKeyword] = useState('');
@@ -89,6 +89,12 @@ function Home() {
 
     return (
         <div className="container py-4">
+            {error && (
+                <div className="alert alert-danger mb-4">
+                    {error} (Hãy kiểm tra đã chạy <code>npm run server</code> chưa)
+                </div>
+            )}
+
             <section className="mb-4 p-3 p-md-4 rounded-3 bg-white border shadow-sm">
                 <form onSubmit={handleQuickSearch} className="row g-2 align-items-center">
                     <div className="col-md-8 position-relative">
@@ -316,9 +322,9 @@ function Home() {
                             topSellingProducts.map((item, index) => (
                                 <tr key={item.id}>
                                     <td>
-                                            <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
-                                                #{index + 1}
-                                            </span>
+                                        <span className={`badge ${index < 3 ? 'bg-danger' : 'bg-secondary'}`}>
+                                            #{index + 1}
+                                        </span>
                                     </td>
                                     <td>
                                         <div className="d-flex align-items-center gap-2">
