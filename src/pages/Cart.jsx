@@ -231,7 +231,7 @@ function Cart() {
                             <Link to="/checkout" className="btn btn-warning w-100 fw-bold text-dark">
                                 Thanh toán
                             </Link>
-                            <Link to="/products" className="btn btn-link w-100 text-decoration-none">
+                            <Link to="/products" className="btn btn-outline-secondary w-100 mt-2">
                                 Tiếp tục mua sắm
                             </Link>
                         </div>

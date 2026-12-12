@@ -1,22 +1,23 @@
 const API_URL = 'http://localhost:3000/coupons';
 
 /**
- * Lấy danh sách coupon từ json-server.
+ * Lấy danh sách coupon từ json-server (chạy `npm run server`).
+ * db.json cần có thuộc tính `coupons` là một mảng.
+ * Không đọc file tĩnh trong public/: dữ liệu phải đi qua API giả.
  */
 export async function getCoupons() {
     try {
         const response = await fetch(API_URL);
-        if (!response.ok) throw new Error('Không thể tải coupon từ API.');
+        if (!response.ok) throw new Error('Không thể tải coupon từ json-server');
         const coupons = await response.json();
         return Array.isArray(coupons) ? coupons : [];
     } catch {
-        return [];
+        return []; // json-server chưa chạy: coi như chưa có mã giảm giá
     }
 }
 
 /**
  * Kiểm tra coupon và tính số tiền được giảm.
- *
  * @param {string} code Mã khách nhập
  * @param {{ coupons: Array, items?: Array, subtotal?: number, now?: Date }} options
  */
@@ -90,7 +91,7 @@ export function validateCoupon(code, { coupons = [], items = [], subtotal, now =
     let discountAmount;
     if (coupon.discountType === 'percentage') {
         if (value > 100) return invalid('Phần trăm giảm giá không hợp lệ.');
-        discountAmount = (eligibleSubtotal * value) / 100;
+        discountAmount = eligibleSubtotal * value / 100;
         if (Number.isFinite(Number(coupon.maxDiscount)) && Number(coupon.maxDiscount) >= 0) {
             discountAmount = Math.min(discountAmount, Number(coupon.maxDiscount));
         }
@@ -100,6 +101,7 @@ export function validateCoupon(code, { coupons = [], items = [], subtotal, now =
         return invalid('Loại giảm giá không được hỗ trợ.');
     }
 
+    // Không để giá trị giảm vượt quá giá trị đơn hàng.
     discountAmount = Math.min(Math.round(discountAmount), orderSubtotal);
 
     return {
