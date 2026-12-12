@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Home from './pages/Home';
 import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
+import Compare from './pages/Compare';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
@@ -39,6 +40,7 @@ function App() {
                         <Route path="/register" element={<Register />} />
                         <Route path="/products" element={<ProductList />} />
                         <Route path="/product/:id" element={<ProductDetail />} />
+                        <Route path="/compare" element={<Compare />} />
                         <Route path="/cart" element={<Cart />} />
                         <Route path="/checkout" element={<Checkout />} />
                         <Route path="/checkout/success" element={<OrderSuccess />} />

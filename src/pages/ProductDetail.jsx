@@ -10,6 +10,8 @@ import {
   CATEGORY_LABELS,
 } from '../services/productApi';
 import { useAPI } from '../hooks/useAPI';
+import { useCompare } from '../hooks/useCompare';
+import CompareBar from '../components/CompareBar';
 
 function ProductDetail() {
   const { id } = useParams();
@@ -23,6 +25,7 @@ function ProductDetail() {
   const quantity = qtyState.id === id ? qtyState.qty : 1;
   const [message, setMessage] = useState('');
   const [activeTab, setActiveTab] = useState('mo-ta');
+  const compare = useCompare(allProducts);
 
   useEffect(() => {
     if (product?.id) {
@@ -126,7 +129,26 @@ function ProductDetail() {
                     Thương hiệu: <strong>{product.brand}</strong>
                 </span>
           <span className="badge text-bg-light border">{categoryLabel}</span>
+          <button
+              type="button"
+              className={`btn btn-sm ms-auto ${compare.has(product.id) ? 'btn-primary' : 'btn-outline-primary'}`}
+              onClick={() => compare.toggle(product)}
+          >
+            {compare.has(product.id) ? '✓ Đang so sánh' : '+ So sánh'}
+          </button>
         </div>
+
+        {compare.message && (
+            <div className="alert alert-warning py-2 d-flex justify-content-between align-items-center">
+              <span>{compare.message}</span>
+              <button
+                  type="button"
+                  className="btn-close btn-sm"
+                  aria-label="Đóng"
+                  onClick={() => compare.setMessage('')}
+              />
+            </div>
+        )}
 
         <div className="row g-3">
           <div className="col-lg-8 d-flex flex-column gap-3">
@@ -321,8 +343,18 @@ function ProductDetail() {
               </div>
             </section>
         )}
+
+        {/* Khung chọn sản phẩm so sánh */}
+        <CompareBar
+            items={compare.items}
+            products={allProducts}
+            onAdd={compare.add}
+            onRemove={compare.remove}
+            onClear={compare.clear}
+        />
+        {compare.items.length > 0 && <div style={{ height: 130 }} />}
       </div>
   );
 }
 
-export default ProductDetail;
+export default ProductDetail;

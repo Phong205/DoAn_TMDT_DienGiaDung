@@ -102,3 +102,23 @@ export function clearRecentlyViewed() {
     // Bỏ qua nếu trình duyệt chặn localStorage
   }
 }
+// Danh sách sản phẩm đang chọn để so sánh
+const COMPARE_KEY = 'compareList';
+export const COMPARE_LIMIT = 3;
+
+export function getCompareIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(COMPARE_KEY));
+    return Array.isArray(ids) ? ids.map(String).slice(0, COMPARE_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCompareIds(ids) {
+  try {
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
+  } catch {
+    // Bỏ qua nếu trình duyệt chặn localStorage
+  }
+}

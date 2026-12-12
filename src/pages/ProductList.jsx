@@ -10,6 +10,8 @@ import {
 } from '../services/productApi';
 import { useAPI } from '../hooks/useAPI';
 import PriceRangeFilter from '../components/PriceRangeFilter';
+import CompareBar from '../components/CompareBar';
+import { useCompare } from '../hooks/useCompare';
 
 const PAGE_SIZE = 6;
 
@@ -37,6 +39,7 @@ function ProductList() {
   const setKeyword = (value) => setKeywordState({ url: urlKeyword, value });
   const [page, setPage] = useState(1);
   const [recentIds, setRecentIds] = useState(getRecentlyViewedIds);
+  const compare = useCompare(products);
 
   const [manualCategory, setManualCategory] = useState(null);
   const category = urlCategory || manualCategory || 'all';
@@ -244,6 +247,18 @@ function ProductList() {
               </div>
             </div>
 
+            {compare.message && (
+                <div className="alert alert-warning py-2 d-flex justify-content-between align-items-center">
+                  <span>{compare.message}</span>
+                  <button
+                      type="button"
+                      className="btn-close btn-sm"
+                      aria-label="Đóng"
+                      onClick={() => compare.setMessage('')}
+                  />
+                </div>
+            )}
+
             {filteredProducts.length === 0 ? (
                 <div className="alert alert-warning">
                   Không có sản phẩm nào phù hợp với bộ lọc.
@@ -293,6 +308,18 @@ function ProductList() {
                                 )}
                                 <div className="small text-warning">
                                   ★ {p.rating ?? '—'}
+                                </div>
+                                <div className="form-check mt-1">
+                                  <input
+                                      className="form-check-input"
+                                      type="checkbox"
+                                      id={`compare-${p.id}`}
+                                      checked={compare.has(p.id)}
+                                      onChange={() => compare.toggle(p)}
+                                  />
+                                  <label className="form-check-label small" htmlFor={`compare-${p.id}`}>
+                                    So sánh
+                                  </label>
                                 </div>
                                 <Link
                                     to={`/product/${p.id}`}
@@ -384,8 +411,18 @@ function ProductList() {
               </div>
             </section>
         )}
+
+        {/* Khung chọn sản phẩm so sánh */}
+        <CompareBar
+            items={compare.items}
+            products={products}
+            onAdd={compare.add}
+            onRemove={compare.remove}
+            onClear={compare.clear}
+        />
+        {compare.items.length > 0 && <div style={{ height: 130 }} />}
       </div>
   );
 }
 
-export default ProductList;
+export default ProductList;
